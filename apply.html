@@ -408,7 +408,7 @@ function buildSheets(){
   '<tr><th colspan="2">연주경력 및<br>수상경력</th><td colspan="5" class="pre" style="height:170px">'+esc(val('연주경력 및 수상경력'))+'</td></tr>'+
   '</table>'+
   '<div class="sh-sign"><div>위와 같이 귀 아카데미에 입학하고자 소정의 서류를 갖추어 지원합니다.</div><div>'+esc(document.getElementById('today').value)+'</div><div>지원자 : <b>'+esc(val('지원자 서명'))+'</b> (인)</div><div style="font-size:16px;font-weight:700">Dvořák Academy 귀하</div></div>'+
-  '<div class="note">유의사항 1. ※란은 기입하지 마십시오. 2. ☐란은 해당란에 √하십시오. 3. 입학원서와 같은 원판의 사진 3매 필히 지참하여 접수하십시오.</div>';
+  '<div class="note">유의사항 1. ※란은 기입하지 마십시오. 2. ☐란은 해당란에 ✓하십시오. 3. 입학원서와 같은 원판의 사진 3매 필히 지참하여 접수하십시오.</div>';
 
   document.getElementById('sheet2').innerHTML=
   '<div class="sh-top"><span class="sub">2027학년도 · 〔뒷면〕</span>'+(logo?'<img src="'+logo+'" alt="" style="height:36px">':'')+'</div>'+
@@ -417,8 +417,8 @@ function buildSheets(){
   '<table><colgroup><col style="width:52px"><col></colgroup>'+
   [1,2,3].map(n=>'<tr><th style="height:90px">'+n+'.</th><td class="pre">'+esc(val('실기곡목 '+n))+'</td></tr>').join('')+
   '</table>'+
-  '<p style="margin-top:22px;font-size:14px">※ 반주자 신청 란 ( '+(val('반주자 신청')?'√':'&nbsp;&nbsp;')+' )</p>'+
-  '<p class="note">※ 반주자를 동반할 수 없는 성악전공자는 반주 신청란에 √표 하십시오. (당일 반주료 : 20,000원)</p>';
+  '<p style="margin-top:22px;font-size:14px">※ 반주자 신청 란 ( '+(val('반주자 신청')?'✓':'&nbsp;&nbsp;')+' )</p>'+
+  '<p class="note">※ 반주자를 동반할 수 없는 성악전공자는 반주 신청란에 ✓표 하십시오. (당일 반주료 : 20,000원)</p>';
 }
 
 /* 로고(SVG)를 PDF용 이미지로 변환 */
