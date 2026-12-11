@@ -79,6 +79,24 @@
   .post-wrap #postBox{width:100%;height:100%}
   .post-close{position:absolute;top:6px;right:6px;z-index:2;width:30px;height:30px;padding:0;border-radius:50%;font-size:.9rem;background:#7d5a1c}
   .post-close:hover{transform:none}
+  .photo{display:flex;align-items:center;justify-content:center;width:150px;height:200px;border:1.5px dashed #cdb98f;border-radius:10px;
+         background:#fbf7ef;cursor:pointer;overflow:hidden;color:#6b5a48;font-size:.88rem;text-align:center;line-height:1.5}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  #sheetWrap{position:absolute;left:-10000px;top:0}
+  .sheet{width:794px;min-height:1123px;background:#fff;color:#000;font-family:'Noto Sans KR',sans-serif;padding:40px 48px;box-sizing:border-box}
+  .sheet .sh-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .sheet .sub{font-size:13px;letter-spacing:.1em}
+  .sheet h2{margin:4px 0 14px;text-align:center;font-family:'Noto Serif KR',serif;font-size:28px;letter-spacing:.5em}
+  .sheet .meta{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px}
+  .sheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+  .sheet td,.sheet th{border:1px solid #333;padding:5px 7px;vertical-align:middle;word-break:break-all;line-height:1.45}
+  .sheet th{background:#f2eee6;font-weight:700;text-align:center}
+  .sheet .pic{padding:0;text-align:center}
+  .sheet .pic img{width:113px;height:151px;object-fit:cover;display:block;margin:0 auto}
+  .sheet .pre{white-space:pre-wrap;line-height:1.6;vertical-align:top}
+  .sheet .sh-sign{margin-top:16px;text-align:center;font-size:14px;line-height:2}
+  .sheet .note{font-size:11px;margin-top:8px;line-height:1.6}
+  .sheet .chk{display:inline-block;margin-right:10px;white-space:nowrap}
   .hidden{display:none!important}
   @media print{.top nav,.submit-bar,.notice,.modal{display:none!important}fieldset{break-inside:avoid}}
 </style>
@@ -107,6 +125,11 @@
         <label class="f"><span class="req">성명 (한글)</span><input type="text" name="성명(한글)" required></label>
         <label class="f">성명 (한자)<input type="text" name="성명(한자)"></label>
         <label class="f"><span class="req">성명 (영문)</span><input type="text" name="성명(영문)" placeholder="HONG GILDONG" required></label>
+      </div>
+      <div class="row" style="grid-template-columns:150px 1fr;align-items:center">
+        <label for="photo" class="photo" id="photoBox"><span>클릭해서<br>사진 올리기<br><small>(3㎝×4㎝)</small></span></label>
+        <p class="hint">원서에 들어갈 증명사진입니다. (선택)<br>제출한 PDF 원서에 함께 인쇄됩니다.</p>
+        <input id="photo" type="file" accept="image/*" style="display:none">
       </div>
       <div class="row">
         <label class="f"><span class="req">생년월일</span><input type="date" name="생년월일" id="birth" required></label>
@@ -244,18 +267,23 @@
   </form>
 </main>
 
+<div id="sheetWrap" aria-hidden="true"><div class="sheet" id="sheet1"></div><div class="sheet" id="sheet2"></div></div>
+
 <div class="modal" id="modal">
   <div class="modal-box">
     <h3 id="mTitle">접수되었습니다</h3>
     <p id="mText">입학원서가 교학과로 전송되었습니다.<br>실기전형 일정은 원서접수 후 개별 통지됩니다.</p>
     <button onclick="location.href='index.html'">입학안내로 돌아가기</button>
+    <button type="button" class="btn-sec" id="saveCopy" style="margin:10px 0 0">내 원서 PDF 저장</button>
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ===== 설정 ===== */
-const RECEIVER = 'skysong7788@naver.com';
-const ENDPOINT = 'https://formsubmit.co/ajax/' + RECEIVER;
+// Google Apps Script 웹 앱 주소 (배포 후 받은 .../exec 주소를 붙여넣으세요. 비워두면 테스트 모드: PDF만 다운로드)
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzIH9WAQkv8v4WgTmlVP38iM4sGYdMzfeAzr00UhbE74lvJn85EyeomWsrEmk8MOl5EEw/exec";
 
 /* 학력 행 생성 */
 const eduRows=[['초등학교','학년'],['중학교','학년'],['고등학교','학년'],['대학교','대학 / 학부(과)'],['대학원','대학원 / 학과']];
@@ -307,41 +335,139 @@ function validate(){
   err.textContent=''; return true;
 }
 
-/* 메일 본문(텍스트) 만들기 — 비어 있는 항목은 제외 */
-function collect(){
-  const fd=new FormData(form), out=[];
-  for(const [k,v] of fd.entries()){ if(String(v).trim()) out.push([k,String(v).trim()]); }
-  return out;
+/* 증명사진 */
+let photoData='';
+document.getElementById('photo').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  const r=new FileReader(), img=new Image();
+  r.onload=()=>{img.onload=()=>{
+    const W=450,H=600,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    const k=Math.max(W/img.width,H/img.height),w=img.width*k,h=img.height*k;
+    x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    photoData=c.toDataURL('image/jpeg',0.85);
+    document.getElementById('photoBox').innerHTML='<img alt="업로드한 증명사진" src="'+photoData+'">';
+  };img.src=r.result;};
+  r.readAsDataURL(f);
+});
+
+/* PDF 원서 (HWP 양식 앞면·뒷면) */
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=n=>{const el=form.elements[n]; if(!el) return ''; if(el instanceof RadioNodeList){return el.value||''} if(el.type==='checkbox') return el.checked?el.value:''; return String(el.value||'').trim();};
+const ymd=t=>{if(!t)return '';const p=t.split('-');return p[0]+'년 '+(+p[1])+'월'+(p[2]?' '+(+p[2])+'일':'');};
+const ym=t=>{if(!t)return '';const p=t.split('-');return p[0]+'. '+(+p[1])+'.';};
+const box=(opts,sel)=>opts.map(o=>'<span class="chk">'+(o===sel?'☑':'☐')+' '+esc(o)+'</span>').join('');
+
+function buildSheets(){
+  const name=val('성명(한글)');
+  const semester=val('학기구분').replace(/\(.*\)/,'').trim();
+  const course=val('지원과정');
+  const major=val('전공')+(val('세부전공')?' ('+val('세부전공')+')':'');
+  const logo=logoData;
+  const age=(document.getElementById('age').value||'').replace(/[^0-9]/g,'');
+  const addr=[val('주소'),val('상세주소')].filter(Boolean).join(' ');
+  let edu='';
+  eduRows.forEach(([k],i)=>{
+    const from=val(k+' 입학'),to=val(k+' 졸업'),sch=val(k+' 학교명'),gr=val(k+' 학년/학과'),st=val(k+' 상태');
+    const has=from||to||sch||gr;
+    edu+='<tr>'+(i===0?'<th rowspan="5">학 력<br>사 항</th>':'')+'<th>'+k+'</th><td colspan="2">'+(has?esc(ym(from))+' ~ '+esc(ym(to)):'')+'</td><td colspan="3">'+esc(sch)+(gr?' '+esc(gr):'')+(st?' ('+esc(st)+')':'')+'</td></tr>';
+  });
+  const lang=['영어','독일어','이탈리아어'].map(l=>l+' : '+(val('외국어('+l+')')||'-')).join(' &nbsp;/&nbsp; ')+(val('외국어(기타)')?' &nbsp;/&nbsp; 기타 : '+esc(val('외국어(기타)')):'');
+  const guard=['보호자 성명','보호자 관계','보호자 직업','보호자 연락처'].map(val);
+
+  document.getElementById('sheet1').innerHTML=
+  '<div class="sh-top"><span class="sub">2027학년도 · 〔앞면〕</span>'+(logo?'<img src="'+logo+'" alt="" style="height:36px">':'')+'</div>'+
+  '<h2>입학원서</h2>'+
+  '<div class="meta"><span>수험번호 : ※</span><span>지원과정 : '+esc(course)+' / 전공 : '+esc(major)+'</span></div>'+
+  '<table><colgroup><col style="width:52px"><col style="width:92px"><col style="width:62px"><col><col style="width:78px"><col><col style="width:125px"></colgroup>'+
+  '<tr><th rowspan="7">지<br>원<br>자</th><th rowspan="3">성 명</th><th>한글</th><td colspan="3">'+esc(name)+'</td><td rowspan="5" class="pic">'+(photoData?'<img src="'+photoData+'" alt="">':'사 진<br>(3㎝×4㎝)')+'</td></tr>'+
+  '<tr><th>한자</th><td colspan="3">'+esc(val('성명(한자)'))+'</td></tr>'+
+  '<tr><th>영문</th><td colspan="3">'+esc(val('성명(영문)'))+'</td></tr>'+
+  '<tr><th colspan="2">생년월일</th><td colspan="3">'+esc(ymd(val('생년월일')))+(age?' (만 '+esc(age)+'세)':'')+'</td></tr>'+
+  '<tr><th colspan="2">성 별</th><td colspan="3">'+box(['남','여'],val('성별'))+'</td></tr>'+
+  '<tr><th colspan="2">주 소<br>(주민등록지)</th><td colspan="4">'+(val('우편번호')?'('+esc(val('우편번호'))+') ':'')+esc(addr)+'</td></tr>'+
+  '<tr><th colspan="2">전화 / 휴대폰</th><td colspan="2">'+esc(val('전화번호'))+'</td><td colspan="2">'+esc(val('휴대폰'))+'</td></tr>'+
+  '<tr><th colspan="3">E-mail</th><td colspan="4">'+esc(val('E-mail'))+'</td></tr>'+
+  '<tr><th rowspan="4">지<br>원<br>사<br>항</th><th colspan="2">학기 구분</th><td colspan="4">'+box(['1학기(1월 입학)','2학기(5월 입학)','3학기(9월 입학)'],val('학기구분'))+'</td></tr>'+
+  '<tr><th colspan="2">지원 과정</th><td colspan="4">'+box(['대학원과정','대학과정','영재과정'],course)+'</td></tr>'+
+  '<tr><th colspan="2">전 공</th><td colspan="4">'+esc(major)+'</td></tr>'+
+  '<tr><th colspan="2">사 사</th><td colspan="4">'+esc(val('사사'))+'</td></tr>'+
+  edu+
+  '<tr><th colspan="2">외국어 능력</th><td colspan="5">'+lang+'</td></tr>'+
+  '<tr><th colspan="2">현재근무처</th><td colspan="5">'+(val('근무처')||val('근무시작일')?esc(ymd(val('근무시작일')))+' ~ 현재 (근무처 : '+esc(val('근무처'))+')':'')+'</td></tr>'+
+  '<tr><th colspan="2">병역 관계</th><td colspan="5">'+box(['군필','미필','면제','현역','전문연구요원','산업기능요원'],val('병역관계'))+'</td></tr>'+
+  '<tr><th colspan="2">보 호 자</th><td colspan="5">(성명) '+esc(guard[0])+' &nbsp; (관계) '+esc(guard[1])+' &nbsp; (직업) '+esc(guard[2])+' &nbsp; (연락처) '+esc(guard[3])+'</td></tr>'+
+  '<tr><th colspan="2">연주경력 및<br>수상경력</th><td colspan="5" class="pre" style="height:170px">'+esc(val('연주경력 및 수상경력'))+'</td></tr>'+
+  '</table>'+
+  '<div class="sh-sign"><div>위와 같이 귀 아카데미에 입학하고자 소정의 서류를 갖추어 지원합니다.</div><div>'+esc(document.getElementById('today').value)+'</div><div>지원자 : <b>'+esc(val('지원자 서명'))+'</b> (인)</div><div style="font-size:16px;font-weight:700">Dvořák Academy 귀하</div></div>'+
+  '<div class="note">유의사항 1. ※란은 기입하지 마십시오. 2. ☐란은 해당란에 √하십시오. 3. 입학원서와 같은 원판의 사진 3매 필히 지참하여 접수하십시오.</div>';
+
+  document.getElementById('sheet2').innerHTML=
+  '<div class="sh-top"><span class="sub">2027학년도 · 〔뒷면〕</span>'+(logo?'<img src="'+logo+'" alt="" style="height:36px">':'')+'</div>'+
+  '<h2 style="letter-spacing:.3em">전공 실기 곡목</h2>'+
+  '<div class="meta"><span>성명 : '+esc(name)+'</span><span>지원과정 : '+esc(course)+' / 전공 : '+esc(major)+'</span></div>'+
+  '<table><colgroup><col style="width:52px"><col></colgroup>'+
+  [1,2,3].map(n=>'<tr><th style="height:90px">'+n+'.</th><td class="pre">'+esc(val('실기곡목 '+n))+'</td></tr>').join('')+
+  '</table>'+
+  '<p style="margin-top:22px;font-size:14px">※ 반주자 신청 란 ( '+(val('반주자 신청')?'√':'&nbsp;&nbsp;')+' )</p>'+
+  '<p class="note">※ 반주자를 동반할 수 없는 성악전공자는 반주 신청란에 √표 하십시오. (당일 반주료 : 20,000원)</p>';
 }
+
+/* 로고(SVG)를 PDF용 이미지로 변환 */
+let logoData='';
+async function prepLogo(){
+  if(logoData) return;
+  const src=document.querySelector('.logo img')?.src; if(!src) return;
+  await new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');const h=120,w=Math.round(im.naturalWidth/im.naturalHeight*h)||660;c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);logoData=c.toDataURL('image/png');}catch(e){}res();};im.onerror=res;im.src=src;});
+}
+async function makePdf(){
+  await prepLogo();
+  buildSheets();
+  await document.fonts.ready;
+  const pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+  const W=210,H=297;
+  const sheets=[document.getElementById('sheet1'),document.getElementById('sheet2')];
+  for(let i=0;i<sheets.length;i++){
+    const sh=sheets[i];
+    await Promise.all([...sh.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+    const canvas=await html2canvas(sh,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+    let w=W,h=canvas.height*W/canvas.width;
+    if(h>H){w=W*H/h;h=H;}               // 한 페이지에 맞춤
+    if(i>0) pdf.addPage();
+    pdf.addImage(canvas.toDataURL('image/jpeg',0.92),'JPEG',(W-w)/2,0,w,h);
+  }
+  return pdf.output('blob');
+}
+const toB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b);});
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}
+
+let lastPdf=null,lastName='';
+document.getElementById('saveCopy').addEventListener('click',()=>{if(lastPdf)download(lastPdf,lastName)});
 
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!validate()) return;
-  const btn=document.getElementById('submitBtn'); btn.disabled=true; btn.textContent='전송 중…';
-  const data=collect();
-  const name=form['성명(한글)'].value.trim(), major=form['전공'].value, course=form.querySelector('input[name="지원과정"]:checked').value;
-
-  const payload=new FormData();
-  payload.append('_subject',`[2027 입학원서] ${course} / ${major} / ${name}`);
-  payload.append('_template','table');
-  payload.append('_captcha','false');
-  payload.append('_replyto',form['E-mail'].value.trim());
-  data.forEach(([k,v])=>payload.append(k,v));
-
+  const btn=document.getElementById('submitBtn'); btn.disabled=true; btn.textContent='원서 PDF를 만드는 중…';
+  const name=val('성명(한글)'), course=val('지원과정'), major=val('전공');
+  const d=new Date(), stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
   try{
-    const res=await fetch(ENDPOINT,{method:'POST',body:payload,headers:{'Accept':'application/json'}});
-    const j=await res.json().catch(()=>({}));
-    if(!res.ok || String(j.success)==='false') throw new Error(j.message||'send failed');
+    const pdf=await makePdf();
+    lastPdf=pdf; lastName='입학원서_'+course+'_'+major+'_'+name+'_'+stamp+'.pdf';
+    if(SCRIPT_URL){
+      btn.textContent='전송 중…';
+      const payload={name,mobile:val('휴대폰'),email:val('E-mail'),birth:val('생년월일'),course,major,semester:val('학기구분'),filename:lastName,pdf:await toB64(pdf)};
+      const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(payload)});
+      const j=await r.json().catch(()=>({ok:false,error:'응답을 읽을 수 없습니다'}));
+      if(!j.ok) throw new Error(j.error||'전송 실패');
+      document.getElementById('mTitle').textContent='접수되었습니다';
+      document.getElementById('mText').innerHTML=esc(name)+' 님, 입학원서가 교학과로 전송되었습니다.<br>실기전형 일정은 원서접수 후 개별 통지됩니다.';
+    }else{
+      download(pdf,lastName);
+      document.getElementById('mTitle').textContent='PDF가 만들어졌습니다 (메일 미발송)';
+      document.getElementById('mText').innerHTML='[테스트 모드] 메일은 보내지 않고 PDF만 다운로드했습니다.<br>Apps Script 주소(SCRIPT_URL)를 설정하면 교학과 메일로 발송됩니다.';
+    }
     document.getElementById('modal').classList.add('show');
-    form.reset();
   }catch(ex){
-    // 전송 실패 시: 메일 앱으로 대체 발송
-    const body=data.map(([k,v])=>`${k}: ${v}`).join('\n');
-    const subject=`[2027 입학원서] ${course} / ${major} / ${name}`;
-    document.getElementById('mTitle').textContent='온라인 전송에 실패했습니다';
-    document.getElementById('mText').innerHTML='메일 앱이 열리면 작성된 내용을 그대로 <b>보내기</b> 해 주세요.<br>문제가 계속되면 02-587-9278로 문의 바랍니다.';
-    document.getElementById('modal').classList.add('show');
-    location.href=`mailto:${RECEIVER}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    err.textContent='제출 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 전화(02-587-9278)로 문의해 주세요. ('+ex.message+')';
   }finally{
     btn.disabled=false; btn.textContent='원서 제출하기';
   }
