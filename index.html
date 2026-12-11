@@ -3,336 +3,349 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2027학년도 입학원서 온라인 작성 | 드보르작 아카데미</title>
+<title>드보르작 아카데미 | 2027학년도 1학기 입학안내</title>
+<meta name="description" content="드보르작 아카데미 2027학년도 1학기 신입생 모집 — 대학원·대학·영재과정 / 지휘, 작곡, 관현악, 성악, 피아노">
+<!-- 공유 썸네일 (카카오톡·문자·SNS 링크 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="드보르작 아카데미 2027학년도 1학기 입학안내">
+<meta property="og:description" content="대학원·대학·영재과정 신입생 모집 | 원서접수 2026.12.1 ~ 12.28">
+<meta property="og:url" content="https://dvorakacademy1991.github.io/dvorak-admission-2027/">
+<meta property="og:image" content="https://dvorakacademy1991.github.io/dvorak-admission-2027/images/thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dvorakacademy1991.github.io/dvorak-admission-2027/images/thumbnail.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
-  :root{--gold:#a87a2c;--gold-d:#7d5a1c;--gold-l:#d9bf8c;--cream:#fbf6ec;--paper:#f6ecd9;--ink:#2b2218;--muted:#6b5c48;--line:#e4d3b2;--err:#b3261e}
+  :root{
+    --gold:#a87a2c; --gold-d:#7d5a1c; --gold-l:#d9bf8c;
+    --cream:#fbf6ec; --paper:#f6ecd9; --ink:#2b2218; --muted:#6b5c48;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;word-break:keep-all}
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:70px}
+  body{font-family:'Noto Serif KR',serif;color:var(--ink);background:var(--cream);line-height:1.75;word-break:keep-all}
   a{color:inherit}
-  .top{background:url('hero-bg.jpg') center 30%/cover no-repeat;padding:26px 5vw 60px;text-align:center;position:relative}
-  .top::after{content:"";position:absolute;inset:auto 0 0 0;height:60px;background:linear-gradient(transparent,var(--cream))}
-  .top nav{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto 34px}
+
+  /* ---------- NAV ---------- */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+       padding:18px 5vw;transition:background .3s,box-shadow .3s}
+  .nav.scrolled{background:rgba(251,246,236,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(168,122,44,.25)}
   .logo{display:flex;text-decoration:none}
   .logo img{height:40px;width:auto;display:block}
-  .back{font-size:.9rem;text-decoration:none;color:var(--gold-d)}
-  .top h1{font-family:'Noto Serif KR',serif;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;position:relative;z-index:1}
-  .top p{position:relative;z-index:1;color:#4a3c2a;margin-top:6px}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav ul a{text-decoration:none;font-size:.92rem;color:var(--ink);opacity:.85}
+  .nav ul a:hover{color:var(--gold)}
+  .nav .apply-link{padding:8px 18px;border-radius:30px;background:var(--gold);color:#fff;opacity:1}
+  .nav .apply-link:hover{background:var(--gold-d);color:#fff}
 
-  main{max-width:960px;margin:0 auto;padding:10px 5vw 80px}
-  .notice{background:#fff;border-left:4px solid var(--gold);padding:16px 20px;border-radius:8px;font-size:.92rem;color:var(--muted);margin-bottom:26px}
-  .notice b{color:var(--ink)}
-  fieldset{border:1px solid var(--line);background:#fff;border-radius:16px;padding:26px 26px 18px;margin-bottom:22px}
-  legend{font-family:'Noto Serif KR',serif;font-weight:700;font-size:1.1rem;background:var(--gold);color:#fff;padding:6px 20px;border-radius:30px}
-  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 16px;margin:14px 0}
-  label.f{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:500;color:#4a3c2a}
-  .req::after{content:" *";color:var(--err)}
-  input[type=text],input[type=email],input[type=tel],input[type=date],input[type=month],input[type=number],select,textarea{
-    font:inherit;font-size:.95rem;padding:10px 12px;border:1px solid #d9c8a6;border-radius:8px;background:#fffdf8;width:100%;color:var(--ink)}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-l);border-color:var(--gold)}
-  textarea{min-height:120px;resize:vertical}
-  .sub{font-size:.88rem;font-weight:700;color:var(--gold-d);margin:18px 0 6px}
-  .choices{display:flex;flex-wrap:wrap;gap:8px}
-  .choices label{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid #d9c8a6;border-radius:30px;cursor:pointer;font-size:.92rem;background:#fffdf8}
-  .choices label:has(input:checked){background:var(--gold);border-color:var(--gold);color:#fff}
-  .choices input{accent-color:var(--gold-d)}
-  .lang{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:8px;margin:6px 0}
-  .lang span{font-size:.9rem;font-weight:500}
-  .lang .choices label{padding:5px 14px}
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+        background:url('hero-bg.jpg') center/cover no-repeat;padding:120px 6vw 80px;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,var(--cream))}
+  .hero-inner{position:relative;z-index:1;max-width:860px}
+  .eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--gold-d);letter-spacing:.12em}
+  .hero h1{font-size:clamp(1.8rem,4.6vw,3.4rem);font-weight:900;line-height:1.3;margin:10px 0 6px;color:#2a1f12}
+  .hero h1 span{display:block;font-size:1em;font-weight:900}
+  .ornament{width:min(520px,80%);height:28px;margin:22px auto}
+  .hero p.lead{font-size:clamp(1rem,1.7vw,1.2rem);color:#3d3122;font-weight:600}
+  .badge{display:inline-flex;gap:10px;align-items:center;margin-top:28px;padding:10px 22px;border:1px solid var(--gold-l);
+         border-radius:40px;background:rgba(255,255,255,.55);font-size:.95rem;color:var(--gold-d)}
+  .badge b{color:#b3261e}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:40px;font-weight:700;font-size:1rem;
+       text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(125,90,28,.25)}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-gold:hover{background:var(--gold-d)}
+  .btn-line{border:1.5px solid var(--gold);color:var(--gold-d);background:rgba(255,255,255,.6)}
+  .scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;font-size:.8rem;color:var(--gold-d);
+              letter-spacing:.2em;animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translate(-50%,6px)}}
 
-  table.edu{width:100%;border-collapse:collapse;font-size:.88rem}
-  table.edu th{background:var(--paper);font-weight:500;padding:8px;border:1px solid var(--line);color:#4a3c2a}
-  table.edu td{border:1px solid var(--line);padding:6px}
-  table.edu td:first-child{white-space:nowrap;font-weight:700;color:var(--gold-d);text-align:center;background:#fffaf0}
-  table.edu input,table.edu select{padding:7px 8px;font-size:.86rem}
-  .period{display:flex;gap:4px;align-items:center}
-  .scroll-x{overflow-x:auto}
+  /* ---------- SECTIONS ---------- */
+  section.block{padding:90px 6vw}
+  .wrap{max-width:1080px;margin:0 auto}
+  .sec-title{display:flex;align-items:center;gap:18px;margin-bottom:46px}
+  .sec-title h2{background:var(--gold);color:#fff;font-size:1.35rem;font-weight:700;padding:10px 30px;border-radius:40px;white-space:nowrap}
+  .sec-title::after{content:"";flex:1;height:1px;background:var(--gold-l)}
 
-  .hint{font-size:.82rem;color:var(--muted);margin-top:4px}
-  .agree{background:var(--paper);border-radius:12px;padding:16px 18px;font-size:.9rem;margin-top:10px}
-  .agree label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;margin:6px 0}
-  .agree input{margin-top:5px;accent-color:var(--gold-d)}
-  .pledge{text-align:center;font-family:'Noto Serif KR',serif;margin:20px 0 6px;font-size:1.02rem}
-  .sign{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:end}
-  .sign label.f{width:220px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .card{background:#fff;border:1px solid #eadcc0;border-radius:18px;padding:30px 30px 26px;position:relative;
+        box-shadow:0 4px 18px rgba(125,90,28,.06);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(125,90,28,.13)}
+  .card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .num{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700;
+       font-family:'Cormorant Garamond',serif;font-size:1.35rem;flex-shrink:0}
+  .card h3{font-size:1.25rem;font-weight:700}
+  .card ul{list-style:none}
+  .card li{position:relative;padding-left:18px;margin:8px 0;color:#3a2f22}
+  .card li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+  .card li b{color:var(--gold-d)}
+  .card ul.align li{display:grid;grid-template-columns:6.2em 1fr;column-gap:6px}
+  .card .note{font-size:.88rem;color:var(--muted)}
+  .majors{display:flex;flex-wrap:wrap;gap:10px}
+  .majors span{padding:8px 18px;border-radius:30px;background:var(--paper);border:1px solid var(--gold-l);font-weight:600;color:var(--gold-d)}
+  .dl{display:inline-flex;margin-top:6px;gap:8px;flex-wrap:wrap}
+  .dl a{font-size:.9rem;padding:6px 14px;border-radius:8px;background:var(--gold);color:#fff;text-decoration:none}
+  .dl a.alt{background:#fff;color:var(--gold-d);border:1px solid var(--gold)}
+  .wide{grid-column:1/-1}
 
-  .submit-bar{text-align:center;margin-top:30px}
-  button{font:inherit;font-weight:700;font-size:1.05rem;padding:15px 46px;border:none;border-radius:40px;background:var(--gold);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
-  button:hover{background:var(--gold-d);transform:translateY(-2px)}
-  button:disabled{opacity:.6;cursor:wait;transform:none}
-  .btn-sec{background:#fff;color:var(--gold-d);border:1.5px solid var(--gold);margin-left:8px}
-  .btn-sec:hover{background:var(--paper)}
-  .err-msg{color:var(--err);font-size:.85rem;margin-top:10px;min-height:1.2em}
-  .invalid{border-color:var(--err)!important;background:#fff5f4!important}
+  /* ---------- CTA BAND ---------- */
+  .band{background:linear-gradient(135deg,#8b6424,#b88c3f);color:#fff;text-align:center;padding:70px 6vw}
+  .band h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:10px}
+  .band p{opacity:.92}
+  .band .btn-gold{background:#fff;color:var(--gold-d);margin-top:26px}
+  .band .btn-line{border-color:#fff;color:#fff;background:transparent;margin-top:26px}
 
-  .modal{position:fixed;inset:0;background:rgba(36,28,18,.55);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
-  .modal.show{display:flex}
-  .modal-box{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:34px 30px;text-align:center}
-  .modal-box h3{font-family:'Noto Serif KR',serif;font-size:1.3rem;margin-bottom:10px}
-  .modal-box p{color:var(--muted);font-size:.93rem;margin-bottom:22px}
-  .hidden{display:none!important}
-  @media print{.top nav,.submit-bar,.notice,.modal{display:none!important}fieldset{break-inside:avoid}}
+  footer{background:#241c12;color:#cdbb9a;text-align:center;padding:46px 6vw;font-size:.9rem}
+  footer .flogo{display:inline-block;margin-bottom:16px}
+  footer .flogo img{height:44px;width:auto;display:block}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.on{opacity:1;transform:none}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-sec{padding:90px 6vw 40px}
+  .slider{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#efe1c4,#d9bf8c);
+          box-shadow:0 10px 30px rgba(125,90,28,.15)}
+  .slides{display:flex;height:100%;transition:transform .7s ease}
+  .slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block}
+  .s-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+         background:rgba(255,255,255,.8);color:var(--gold-d);font-size:1.4rem;display:grid;place-items:center;transition:background .2s}
+  .s-btn:hover{background:#fff}
+  .s-prev{left:16px}.s-next{right:16px}
+  .dots{display:flex;justify-content:center;gap:10px;margin-top:18px}
+  .dots button{width:10px;height:10px;border-radius:50%;border:none;background:#d9c8a6;cursor:pointer;padding:0;transition:width .3s,background .3s}
+  .dots button.on{width:28px;border-radius:6px;background:var(--gold)}
+
+  /* ---------- LOCATION ---------- */
+  .loc-sec{background:#f2e8da;padding:80px 6vw 90px}
+  .loc-head{text-align:center;margin-bottom:56px}
+  .loc-head .en{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--gold)}
+  .loc-head h2{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:700;margin-top:4px}
+  .loc{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  .loc-label{font-size:.9rem;font-weight:700;color:var(--gold-d);margin-bottom:4px}
+  .loc-item{margin-bottom:26px}
+  .loc-item .name{font-size:1.6rem;font-weight:700}
+  .loc-item .strong{font-weight:700}
+  .loc-item p{color:#4a3c2a}
+  .map-links{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+  .map-links a{display:block;text-align:center;padding:16px;border-radius:40px;text-decoration:none;font-weight:700;font-size:1.05rem;
+               border:1.5px solid #8a6428;color:#5a4015;background:#fff;transition:background .2s,color .2s}
+  .map-links a.primary{background:#86632a;border-color:#86632a;color:#fff}
+  .map-links a:hover{background:#6f5020;border-color:#6f5020;color:#fff}
+
+  @media (max-width:760px){
+    .s-btn{width:38px;height:38px;font-size:1.1rem}
+    .loc{grid-template-columns:1fr;gap:20px}
+    .nav ul li:not(:last-child){display:none}
+    .grid{grid-template-columns:1fr}
+    .hero{background-position:70% center}
+    section.block{padding:70px 5vw}
+  }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <nav><a href="index.html" class="logo"><img src="images/logo.svg" alt="Dvořák Académie" height="40"></a><a href="index.html" class="back">← 입학안내로 돌아가기</a></nav>
-  <h1>2027학년도 입학원서</h1>
-  <p>온라인으로 작성하여 제출하시면 교학과로 이메일 접수됩니다.</p>
+<nav class="nav" id="nav">
+  <a href="#top" class="logo"><img src="images/logo.svg" alt="Dvořák Académie" height="40"></a>
+  <ul>
+    <li><a href="#guide">입학 전형 안내</a></li>
+    <li><a href="#gallery">공연 현장</a></li>
+    <li><a href="#location">오시는 길</a></li>
+    <li><a href="apply.html" class="apply-link">온라인 원서작성</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="eyebrow">Dvořák Académie · Admission 2027</div>
+    <h1>드보르작 아카데미<span>2027학년도 1학기 입학안내</span></h1>
+    <svg class="ornament" viewBox="0 0 520 28" fill="none" stroke="#a87a2c" stroke-width="1.4">
+      <line x1="0" y1="14" x2="205" y2="14"/><line x1="315" y1="14" x2="520" y2="14"/>
+      <path d="M260 2 L268 14 L260 26 L252 14 Z" fill="#a87a2c"/>
+      <path d="M248 14 C238 4,222 4,216 14 C222 24,238 24,248 14Z"/><path d="M272 14 C282 4,298 4,304 14 C298 24,282 24,272 14Z"/>
+      <circle cx="226" cy="14" r="2.5" fill="#a87a2c"/><circle cx="294" cy="14" r="2.5" fill="#a87a2c"/>
+    </svg>
+    <p class="lead">드보르작 아카데미는 예술의 본질을 숭상하고<br>
+      순수정통음악을 계승·발전시켜 나아갈 인재들을 발굴·육성하고 있습니다.<br>
+      아래와 같이 2027년 1학기 신입생을 모집합니다.</p>
+    <div class="badge">원서 접수 2026.12.1(화) ~ 12.28(월) <b id="dday"></b></div>
+    <div class="cta">
+      <a href="apply.html" class="btn btn-gold">✎ 온라인 응시원서 작성</a>
+      <a href="#guide" class="btn btn-line">입학전형 보기</a>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL ↓</div>
 </header>
 
-<main>
-  <div class="notice">
-    <b>유의사항</b><br>
-    1. <span class="req"></span> 표시는 필수 입력 항목입니다.<br>
-    2. 입학원서와 같은 원판의 <b>사진 3매</b>는 실기전형 당일 또는 방문 접수 시 반드시 지참하십시오.<br>
-    3. 졸업(예정)증명서·자기소개서·주민등록초본 등 제출 서류는 접수처(교학과)로 별도 제출하십시오.
-  </div>
+<!-- GUIDE -->
+<section class="block" id="guide">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>입학 전형 안내</h2></div>
+    <div class="grid">
 
-  <form id="form" novalidate>
-    <!-- 지원자 -->
-    <fieldset>
-      <legend>지원자</legend>
-      <div class="row">
-        <label class="f"><span class="req">성명 (한글)</span><input type="text" name="성명(한글)" required></label>
-        <label class="f">성명 (한자)<input type="text" name="성명(한자)"></label>
-        <label class="f"><span class="req">성명 (영문)</span><input type="text" name="성명(영문)" placeholder="HONG GILDONG" required></label>
+      <article class="card reveal">
+        <div class="card-head"><div class="num">1</div><h3>지원 자격</h3></div>
+        <ul class="align">
+          <li><b>대학원과정</b><span>4년제 음악대학 졸업자 또는 국내·외 대학(원) 또는 콘서바토리의 정규과정을 마친 자</span></li>
+          <li><b>대학과정</b><span>고등학교 졸업 또는 이에 준하는 학력을 갖춘 자</span></li>
+          <li><b>영재과정</b><span>초등학교 4학년 ~ 고등학교 2학년</span></li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-head"><div class="num">2</div><h3>모집 전공</h3></div>
+        <div class="majors"><span>지휘</span><span>작곡</span><span>관현악</span><span>성악</span><span>피아노</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-head"><div class="num">3</div><h3>제출 서류</h3></div>
+        <ul>
+          <li><b>입학원서</b> 드보르작 아카데미 소정 양식(영문, 한글) 각 1부</li>
+          <li><b>졸업(예정) 증명서</b> 한글, 영문 1부 <span class="note">*영재과정은 재학증명서 제출</span></li>
+          <li><b>자기소개서</b> 한글 1부</li>
+          <li><b>주민등록초본</b> 1부</li>
+        </ul>
+      </article>
+
+      <article class="card reveal" id="schedule">
+        <div class="card-head"><div class="num">4</div><h3>원서 접수</h3></div>
+        <ul>
+          <li><b>교부 및 접수 기간</b> 2026년 12월 1일(화) ~ 2026년 12월 28일(월)</li>
+          <li><b>접수처</b> 서울시 관악구 관악로 144 우남네오폴리스 드보르작 아카데미 교학과</li>
+          <li><b>응시원서</b><br>
+            <span class="dl">
+              <a href="2027_드보르작_아카데미_원서.hwp" download>응시원서 다운로드 (HWP)</a>
+              <a href="apply.html" class="alt">온라인으로 작성하기</a>
+            </span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-head"><div class="num">5</div><h3>실기전형 일정</h3></div>
+        <ul>
+          <li>원서접수 후 개별 통지</li>
+          <li>자세한 사항은 홈페이지 참조</li>
+        </ul>
+      </article>
+
+      <article class="card reveal" id="contact">
+        <div class="card-head"><div class="num">6</div><h3>문의</h3></div>
+        <ul>
+          <li><b>전화</b> <a href="tel:025879278">02-587-9278</a></li>
+          <li><b>홈페이지</b> <a href="http://dvorakacademy.com" target="_blank" rel="noopener">http://dvorakacademy.com</a></li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="band">
+  <h2>음악의 본질을 향한 여정, 지금 시작하세요</h2>
+  <p>온라인으로 응시원서를 작성하면 교학과로 바로 접수됩니다.</p>
+  <a href="apply.html" class="btn btn-gold">✎ 온라인 응시원서 작성</a>
+  <a href="2027_드보르작_아카데미_원서.hwp" download class="btn btn-line">HWP 원서 다운로드</a>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>공연 현장</h2></div>
+    <div class="reveal">
+      <div class="slider" id="slider">
+        <div class="slides" id="slides">
+          <img src="images/gallery-1.jpg" alt="정기연주회 무대">
+          <img src="images/gallery-2.jpg" alt="파이프오르간이 있는 콘서트홀 공연" loading="lazy">
+          <img src="images/gallery-3.jpg" alt="성당에서 열린 오라토리오 공연" loading="lazy">
+          <img src="images/gallery-4.jpg" alt="합창단과 오케스트라 무대 전경" loading="lazy">
+        </div>
+        <button class="s-btn s-prev" aria-label="이전 사진">‹</button>
+        <button class="s-btn s-next" aria-label="다음 사진">›</button>
       </div>
-      <div class="row">
-        <label class="f"><span class="req">생년월일</span><input type="date" name="생년월일" id="birth" required></label>
-        <label class="f">만 나이<input type="text" name="만나이" id="age" readonly placeholder="자동 계산"></label>
-        <div class="f"><span class="req" style="font-size:.88rem;font-weight:500;color:#4a3c2a">성별</span>
-          <div class="choices" data-req="성별"><label><input type="radio" name="성별" value="남"> 남</label><label><input type="radio" name="성별" value="여"> 여</label></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="loc-sec" id="location">
+  <div class="wrap">
+    <div class="loc-head reveal"><div class="en">Location</div><h2>오시는 길</h2></div>
+    <div class="loc reveal">
+      <div>
+        <div class="loc-item">
+          <div class="loc-label">장소</div>
+          <div class="name">드보르작 아카데미</div>
+          <p>서울특별시 관악구 관악로 144 (봉천동) 우남네오폴리스</p>
+        </div>
+        <div class="loc-item">
+          <div class="loc-label">지하철</div>
+          <p class="strong">2호선 서울대입구역 3번 출구</p>
+          <p>관악구청 방향으로 직진</p>
+        </div>
+        <div class="loc-item">
+          <div class="loc-label">버스</div>
+          <p><span class="strong">'관악구청' 정류장</span> 하차</p>
+          <p>간선 750A · 750B 등</p>
         </div>
       </div>
-      <div class="row" style="grid-template-columns:160px 1fr">
-        <label class="f">우편번호<input type="text" name="우편번호" inputmode="numeric" maxlength="5"></label>
-        <label class="f"><span class="req">주소 (주민등록지)</span><input type="text" name="주소" required></label>
+      <div>
+        <div class="loc-label">지도에서 보기</div>
+        <div class="map-links">
+          <a class="primary" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">네이버 지도로 보기</a>
+          <a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">카카오맵으로 보기</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">구글 지도로 보기</a>
+        </div>
       </div>
-      <div class="row">
-        <label class="f">전화번호<input type="tel" name="전화번호" placeholder="02-000-0000"></label>
-        <label class="f"><span class="req">휴대폰</span><input type="tel" name="휴대폰" placeholder="010-0000-0000" required></label>
-        <label class="f"><span class="req">E-mail</span><input type="email" name="E-mail" id="email" required></label>
-      </div>
-    </fieldset>
-
-    <!-- 지원사항 -->
-    <fieldset>
-      <legend>지원사항</legend>
-      <div class="sub req">학기 구분</div>
-      <div class="choices" data-req="학기 구분">
-        <label><input type="radio" name="학기구분" value="1학기(1월 입학)" checked> 1학기 (1월 입학)</label>
-        <label><input type="radio" name="학기구분" value="2학기(5월 입학)"> 2학기 (5월 입학)</label>
-        <label><input type="radio" name="학기구분" value="3학기(9월 입학)"> 3학기 (9월 입학)</label>
-      </div>
-      <div class="sub req">지원 과정</div>
-      <div class="choices" data-req="지원 과정">
-        <label><input type="radio" name="지원과정" value="대학원과정"> 대학원과정</label>
-        <label><input type="radio" name="지원과정" value="대학과정"> 대학과정</label>
-        <label><input type="radio" name="지원과정" value="영재과정"> 영재과정</label>
-      </div>
-      <div class="row">
-        <label class="f"><span class="req">전공</span>
-          <select name="전공" id="major" required>
-            <option value="">선택하세요</option><option>지휘</option><option>작곡</option><option>관현악</option><option>성악</option><option>피아노</option>
-          </select>
-        </label>
-        <label class="f" id="instWrap">세부전공 (악기·성부)<input type="text" name="세부전공" placeholder="예: 바이올린 / 소프라노"></label>
-        <label class="f">사사<input type="text" name="사사" placeholder="지도 교수(선생님) 성함"></label>
-      </div>
-    </fieldset>
-
-    <!-- 학력사항 -->
-    <fieldset>
-      <legend>학력사항</legend>
-      <div class="scroll-x">
-      <table class="edu">
-        <thead><tr><th>구분</th><th>기간</th><th>학교명</th><th>학년 / 학부(과)</th><th>상태</th></tr></thead>
-        <tbody id="eduBody"></tbody>
-      </table>
-      </div>
-      <p class="hint">해당하는 학력만 입력하세요.</p>
-    </fieldset>
-
-    <!-- 외국어 / 근무 / 병역 / 보호자 -->
-    <fieldset>
-      <legend>기타 사항</legend>
-      <div class="sub">외국어 능력</div>
-      <div id="langs"></div>
-      <div class="lang"><span>기타</span><input type="text" name="외국어(기타)" placeholder="언어 및 수준"></div>
-
-      <div class="sub">현재 근무처</div>
-      <div class="row">
-        <label class="f">근무 시작일<input type="date" name="근무시작일"></label>
-        <label class="f">근무처<input type="text" name="근무처"></label>
-      </div>
-
-      <div class="sub">병역 관계</div>
-      <div class="choices">
-        <label><input type="radio" name="병역관계" value="군필"> 군필</label>
-        <label><input type="radio" name="병역관계" value="미필"> 미필</label>
-        <label><input type="radio" name="병역관계" value="면제"> 면제</label>
-        <label><input type="radio" name="병역관계" value="현역"> 현역</label>
-        <label><input type="radio" name="병역관계" value="전문연구요원"> 전문연구요원</label>
-        <label><input type="radio" name="병역관계" value="산업기능요원"> 산업기능요원</label>
-        <label><input type="radio" name="병역관계" value="해당없음"> 해당없음</label>
-      </div>
-
-      <div class="sub" id="guardTitle">보호자</div>
-      <div class="row">
-        <label class="f">성명<input type="text" name="보호자 성명" class="guard"></label>
-        <label class="f">관계<input type="text" name="보호자 관계" class="guard"></label>
-        <label class="f">직업<input type="text" name="보호자 직업"></label>
-        <label class="f">연락처<input type="tel" name="보호자 연락처" class="guard"></label>
-      </div>
-      <p class="hint" id="guardHint">영재과정 지원자는 보호자 성명·관계·연락처가 필수입니다.</p>
-    </fieldset>
-
-    <!-- 경력 -->
-    <fieldset>
-      <legend>연주경력 및 수상경력</legend>
-      <label class="f" style="margin-top:14px"><textarea name="연주경력 및 수상경력" placeholder="연도 / 대회·연주회명 / 내용 순으로 작성해 주세요."></textarea></label>
-    </fieldset>
-
-    <!-- 실기곡목 (뒷면) -->
-    <fieldset>
-      <legend>전공 실기 곡목</legend>
-      <div class="row" style="grid-template-columns:1fr">
-        <label class="f"><span class="req">1.</span><input type="text" name="실기곡목 1" placeholder="작곡가 - 곡명 (악장)" required></label>
-        <label class="f">2.<input type="text" name="실기곡목 2"></label>
-        <label class="f">3.<input type="text" name="실기곡목 3"></label>
-      </div>
-      <div class="agree hidden" id="accompBox">
-        <label><input type="checkbox" name="반주자 신청" value="신청함"> <span><b>반주자 신청</b> — 반주자를 동반할 수 없는 성악전공자만 체크하십시오. (당일 반주료 : 20,000원)</span></label>
-      </div>
-    </fieldset>
-
-    <!-- 서약 -->
-    <fieldset>
-      <legend>지원 서약</legend>
-      <div class="agree">
-        <label><input type="checkbox" id="privacy"> <span><b>[필수] 개인정보 수집·이용 동의</b> — 입학전형 진행을 위해 위에 기재한 정보를 수집·이용하며, 전형 종료 후 관련 법령에 따라 보관·파기합니다.</span></label>
-      </div>
-      <p class="pledge">위와 같이 귀 아카데미에 입학하고자 소정의 서류를 갖추어 지원합니다.</p>
-      <div class="sign">
-        <label class="f">작성일<input type="text" name="작성일" id="today" readonly></label>
-        <label class="f"><span class="req">지원자 서명 (성명 입력)</span><input type="text" name="지원자 서명" id="sign" required></label>
-      </div>
-    </fieldset>
-
-    <div class="submit-bar">
-      <button type="submit" id="submitBtn">원서 제출하기</button>
-      <button type="button" class="btn-sec" onclick="window.print()">인쇄 / PDF 저장</button>
-      <div class="err-msg" id="errMsg"></div>
     </div>
-  </form>
-</main>
-
-<div class="modal" id="modal">
-  <div class="modal-box">
-    <h3 id="mTitle">접수되었습니다</h3>
-    <p id="mText">입학원서가 교학과로 전송되었습니다.<br>실기전형 일정은 원서접수 후 개별 통지됩니다.</p>
-    <button onclick="location.href='index.html'">입학안내로 돌아가기</button>
   </div>
-</div>
+</section>
+
+<footer>
+  <div class="flogo"><img src="images/logo.svg" alt="Dvořák Académie" height="44"></div>
+  <p>서울시 관악구 관악로 144 우남네오폴리스 드보르작 아카데미 교학과 · TEL 02-587-9278</p>
+  <p style="margin-top:6px;opacity:.6">© 2026 Dvořák Académie. All rights reserved.</p>
+</footer>
 
 <script>
-/* ===== 설정 ===== */
-const RECEIVER = 'skysong7788@naver.com';
-const ENDPOINT = 'https://formsubmit.co/ajax/' + RECEIVER;
-
-/* 학력 행 생성 */
-const eduRows=[['초등학교','학년'],['중학교','학년'],['고등학교','학년'],['대학교','대학 / 학부(과)'],['대학원','대학원 / 학과']];
-document.getElementById('eduBody').innerHTML=eduRows.map(([k,p])=>`
-  <tr><td>${k}</td>
-  <td><div class="period"><input type="month" name="${k} 입학" aria-label="${k} 시작"> ~ <input type="month" name="${k} 졸업" aria-label="${k} 종료"></div></td>
-  <td><input type="text" name="${k} 학교명" placeholder="${k==='대학원'?'○○대학교':'○○'+k}"></td>
-  <td><input type="text" name="${k} 학년/학과" placeholder="${p}"></td>
-  <td><select name="${k} 상태"><option value="">-</option><option>재학</option><option>졸업예정</option><option>졸업</option></select></td></tr>`).join('');
-
-/* 외국어 */
-document.getElementById('langs').innerHTML=['영어','독일어','이탈리아어'].map(l=>`
-  <div class="lang"><span>${l}</span><div class="choices">${['상','중','하'].map(v=>`<label><input type="radio" name="외국어(${l})" value="${v}"> ${v}</label>`).join('')}</div></div>`).join('');
-
-/* 만 나이 자동 계산 */
-document.getElementById('birth').addEventListener('change',e=>{
-  const b=new Date(e.target.value), t=new Date(); if(isNaN(b)) return;
-  let a=t.getFullYear()-b.getFullYear(); if(t<new Date(t.getFullYear(),b.getMonth(),b.getDate())) a--;
-  document.getElementById('age').value='만 '+a+'세';
-});
-
-/* 작성일 */
-const now=new Date();
-document.getElementById('today').value=`${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일`;
-
-/* 성악일 때만 반주자 신청 노출 */
-document.getElementById('major').addEventListener('change',e=>{
-  const box=document.getElementById('accompBox');
-  box.classList.toggle('hidden',e.target.value!=='성악');
-  if(e.target.value!=='성악') box.querySelector('input').checked=false;
-});
-
-/* 유효성 검사 */
-const form=document.getElementById('form'), err=document.getElementById('errMsg');
-function validate(){
-  document.querySelectorAll('.invalid').forEach(x=>x.classList.remove('invalid'));
-  const miss=[];
-  form.querySelectorAll('[required]').forEach(el=>{ if(!el.value.trim()){el.classList.add('invalid');miss.push(el)} });
-  const email=document.getElementById('email');
-  if(email.value && !email.checkValidity()){email.classList.add('invalid');miss.push(email)}
-  form.querySelectorAll('[data-req]').forEach(g=>{
-    if(!g.querySelector('input:checked')){g.querySelectorAll('label').forEach(l=>l.classList.add('invalid'));miss.push(g)}
-  });
-  if(form.querySelector('input[name="지원과정"]:checked')?.value==='영재과정'){
-    form.querySelectorAll('.guard').forEach(el=>{ if(!el.value.trim()){el.classList.add('invalid');miss.push(el)} });
-  }
-  if(!document.getElementById('privacy').checked){ err.textContent='개인정보 수집·이용에 동의해 주세요.'; return false; }
-  if(miss.length){ err.textContent='필수 항목을 확인해 주세요.'; miss[0].scrollIntoView({behavior:'smooth',block:'center'}); return false; }
-  err.textContent=''; return true;
-}
-
-/* 메일 본문(텍스트) 만들기 — 비어 있는 항목은 제외 */
-function collect(){
-  const fd=new FormData(form), out=[];
-  for(const [k,v] of fd.entries()){ if(String(v).trim()) out.push([k,String(v).trim()]); }
-  return out;
-}
-
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!validate()) return;
-  const btn=document.getElementById('submitBtn'); btn.disabled=true; btn.textContent='전송 중…';
-  const data=collect();
-  const name=form['성명(한글)'].value.trim(), major=form['전공'].value, course=form.querySelector('input[name="지원과정"]:checked').value;
-
-  const payload=new FormData();
-  payload.append('_subject',`[2027 입학원서] ${course} / ${major} / ${name}`);
-  payload.append('_template','table');
-  payload.append('_captcha','false');
-  payload.append('_replyto',form['E-mail'].value.trim());
-  data.forEach(([k,v])=>payload.append(k,v));
-
-  try{
-    const res=await fetch(ENDPOINT,{method:'POST',body:payload,headers:{'Accept':'application/json'}});
-    const j=await res.json().catch(()=>({}));
-    if(!res.ok || String(j.success)==='false') throw new Error(j.message||'send failed');
-    document.getElementById('modal').classList.add('show');
-    form.reset();
-  }catch(ex){
-    // 전송 실패 시: 메일 앱으로 대체 발송
-    const body=data.map(([k,v])=>`${k}: ${v}`).join('\n');
-    const subject=`[2027 입학원서] ${course} / ${major} / ${name}`;
-    document.getElementById('mTitle').textContent='온라인 전송에 실패했습니다';
-    document.getElementById('mText').innerHTML='메일 앱이 열리면 작성된 내용을 그대로 <b>보내기</b> 해 주세요.<br>문제가 계속되면 02-587-9278로 문의 바랍니다.';
-    document.getElementById('modal').classList.add('show');
-    location.href=`mailto:${RECEIVER}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }finally{
-    btn.disabled=false; btn.textContent='원서 제출하기';
-  }
-});
+  // nav background on scroll
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // D-day for application deadline (2026-12-28 KST)
+  (function(){
+    const end=new Date('2026-12-28T23:59:59+09:00'), start=new Date('2026-12-01T00:00:00+09:00'), now=new Date();
+    const el=document.getElementById('dday');
+    if(now<start) el.textContent='접수 예정';
+    else if(now>end) el.textContent='접수 마감';
+    else{const d=Math.floor((end-now)/864e5); el.textContent=d===0?'D-DAY':'D-'+d;}
+  })();
+  // photo slider
+  (function(){
+    const track=document.getElementById('slides'), n=track.children.length, dots=document.getElementById('dots'), box=document.getElementById('slider');
+    let i=0, timer;
+    for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label',(k+1)+'번 사진');b.onclick=()=>{go(k);restart()};dots.appendChild(b)}
+    function go(k){i=(k+n)%n;track.style.transform=`translateX(-${i*100}%)`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}
+    function restart(){clearInterval(timer);timer=setInterval(()=>go(i+1),4000)}
+    box.querySelector('.s-prev').onclick=()=>{go(i-1);restart()};
+    box.querySelector('.s-next').onclick=()=>{go(i+1);restart()};
+    let x0=null;
+    box.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+    box.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));restart()}x0=null});
+    box.addEventListener('mouseenter',()=>clearInterval(timer));
+    box.addEventListener('mouseleave',restart);
+    go(0);restart();
+  })();
 </script>
 </body>
 </html>
