@@ -35,8 +35,8 @@
   .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,var(--cream))}
   .hero-inner{position:relative;z-index:1;max-width:860px}
   .eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--gold-d);letter-spacing:.12em}
-  .hero h1{font-size:clamp(2.1rem,5.4vw,4rem);font-weight:900;line-height:1.3;margin:10px 0 6px;color:#2a1f12}
-  .hero h1 span{display:block;font-size:.78em;font-weight:700}
+  .hero h1{font-size:clamp(1.8rem,4.6vw,3.4rem);font-weight:900;line-height:1.3;margin:10px 0 6px;color:#2a1f12}
+  .hero h1 span{display:block;font-size:1em;font-weight:900}
   .ornament{width:min(520px,80%);height:28px;margin:22px auto}
   .hero p.lead{font-size:clamp(1rem,1.7vw,1.2rem);color:#3d3122;font-weight:600}
   .badge{display:inline-flex;gap:10px;align-items:center;margin-top:28px;padding:10px 22px;border:1px solid var(--gold-l);
@@ -72,6 +72,7 @@
   .card li{position:relative;padding-left:18px;margin:8px 0;color:#3a2f22}
   .card li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
   .card li b{color:var(--gold-d)}
+  .card ul.align li{display:grid;grid-template-columns:6.2em 1fr;column-gap:6px}
   .card .note{font-size:.88rem;color:var(--muted)}
   .majors{display:flex;flex-wrap:wrap;gap:10px}
   .majors span{padding:8px 18px;border-radius:30px;background:var(--paper);border:1px solid var(--gold-l);font-weight:600;color:var(--gold-d)}
@@ -94,7 +95,33 @@
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
   .reveal.on{opacity:1;transform:none}
 
+  /* ---------- GALLERY ---------- */
+  .gallery-sec{padding:90px 6vw 40px}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .gallery figure{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#efe1c4,#d9bf8c);
+                  box-shadow:0 6px 20px rgba(125,90,28,.12)}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+  .gallery figure:hover img{transform:scale(1.06)}
+  .gallery figcaption{position:absolute;inset:auto 0 0 0;padding:26px 14px 10px;font-size:.85rem;color:#fff;
+                      background:linear-gradient(transparent,rgba(36,28,18,.75))}
+
+  /* ---------- LOCATION ---------- */
+  .loc-sec{padding:50px 6vw 90px}
+  .loc{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:stretch}
+  .map{border-radius:16px;overflow:hidden;border:1px solid #eadcc0;min-height:360px;box-shadow:0 4px 18px rgba(125,90,28,.08)}
+  .map iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+  .loc-info{background:#fff;border:1px solid #eadcc0;border-radius:16px;padding:28px}
+  .loc-info h3{font-size:1.15rem;margin-bottom:4px}
+  .loc-info .addr{color:#3a2f22;margin-bottom:18px}
+  .loc-info dl{display:grid;grid-template-columns:4.5em 1fr;gap:10px 8px;font-size:.95rem;margin-bottom:22px}
+  .loc-info dt{font-weight:700;color:var(--gold-d)}
+  .map-links{display:flex;flex-wrap:wrap;gap:8px}
+  .map-links a{font-size:.88rem;padding:8px 14px;border-radius:30px;text-decoration:none;border:1px solid var(--gold);color:var(--gold-d)}
+  .map-links a:hover{background:var(--gold);color:#fff}
+
   @media (max-width:760px){
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .loc{grid-template-columns:1fr}
     .nav ul li:not(:last-child){display:none}
     .grid{grid-template-columns:1fr}
     .hero{background-position:70% center}
@@ -145,10 +172,10 @@
 
       <article class="card reveal">
         <div class="card-head"><div class="num">1</div><h3>지원 자격</h3></div>
-        <ul>
-          <li><b>대학원과정</b> 4년제 음악대학 졸업자 또는 국내·외 대학(원) 또는 콘서바토리의 정규과정을 마친 자</li>
-          <li><b>대학과정</b> 고등학교 졸업 또는 이에 준하는 학력을 갖춘 자</li>
-          <li><b>영재과정</b> 초등학교 4학년 ~ 고등학교 2학년</li>
+        <ul class="align">
+          <li><b>대학원과정</b><span>4년제 음악대학 졸업자 또는 국내·외 대학(원) 또는 콘서바토리의 정규과정을 마친 자</span></li>
+          <li><b>대학과정</b><span>고등학교 졸업 또는 이에 준하는 학력을 갖춘 자</span></li>
+          <li><b>영재과정</b><span>초등학교 4학년 ~ 고등학교 2학년</span></li>
         </ul>
       </article>
 
@@ -207,6 +234,46 @@
   <p>온라인으로 응시원서를 작성하면 교학과로 바로 접수됩니다.</p>
   <a href="apply.html" class="btn btn-gold">✎ 온라인 응시원서 작성</a>
   <a href="2027_드보르작_아카데미_원서.hwp" download class="btn btn-line">HWP 원서 다운로드</a>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-sec">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>공연 현장</h2></div>
+    <div class="gallery reveal">
+      <figure><img src="images/gallery-1.jpg" alt="정기연주회 무대" loading="lazy" onerror="this.remove()"><figcaption>정기연주회 무대</figcaption></figure>
+      <figure><img src="images/gallery-2.jpg" alt="파이프오르간이 있는 콘서트홀 공연" loading="lazy" onerror="this.remove()"><figcaption>콘서트홀 공연</figcaption></figure>
+      <figure><img src="images/gallery-3.jpg" alt="성당에서 열린 오라토리오 공연" loading="lazy" onerror="this.remove()"><figcaption>성당 오라토리오 공연</figcaption></figure>
+      <figure><img src="images/gallery-4.jpg" alt="합창단과 오케스트라 무대 전경" loading="lazy" onerror="this.remove()"><figcaption>합창단과 오케스트라</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="loc-sec" id="location">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>오시는 길</h2></div>
+    <div class="loc reveal">
+      <div class="map">
+        <iframe src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144&z=17&hl=ko&output=embed"
+                title="드보르작 아카데미 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="loc-info">
+        <h3>드보르작 아카데미 교학과</h3>
+        <p class="addr">서울시 관악구 관악로 144 우남네오폴리스</p>
+        <dl>
+          <dt>지하철</dt><dd>2호선 서울대입구역 인근 (관악구청 방면)</dd>
+          <dt>전화</dt><dd><a href="tel:025879278">02-587-9278</a></dd>
+          <dt>접수</dt><dd>2026.12.1(화) ~ 12.28(월)</dd>
+        </dl>
+        <div class="map-links">
+          <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">네이버 지도</a>
+          <a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">카카오맵</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">구글 지도</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <footer>
