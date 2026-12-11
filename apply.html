@@ -72,6 +72,13 @@
   .modal-box{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:34px 30px;text-align:center}
   .modal-box h3{font-family:'Noto Serif KR',serif;font-size:1.3rem;margin-bottom:10px}
   .modal-box p{color:var(--muted);font-size:.93rem;margin-bottom:22px}
+  .addr-btn{font-size:.92rem;padding:10px 20px;border-radius:8px;white-space:nowrap}
+  .addr-btn:hover{transform:none}
+  #addr[readonly],#zip[readonly]{background:#f7f1e4;cursor:pointer}
+  .post-wrap{position:relative;border:1px solid #d9c8a6;border-radius:10px;overflow:hidden;height:460px;margin:6px 0 14px}
+  .post-wrap #postBox{width:100%;height:100%}
+  .post-close{position:absolute;top:6px;right:6px;z-index:2;width:30px;height:30px;padding:0;border-radius:50%;font-size:.9rem;background:#7d5a1c}
+  .post-close:hover{transform:none}
   .hidden{display:none!important}
   @media print{.top nav,.submit-bar,.notice,.modal{display:none!important}fieldset{break-inside:avoid}}
 </style>
@@ -108,10 +115,16 @@
           <div class="choices" data-req="성별"><label><input type="radio" name="성별" value="남"> 남</label><label><input type="radio" name="성별" value="여"> 여</label></div>
         </div>
       </div>
-      <div class="row" style="grid-template-columns:160px 1fr">
-        <label class="f">우편번호<input type="text" name="우편번호" inputmode="numeric" maxlength="5"></label>
-        <label class="f"><span class="req">주소 (주민등록지)</span><input type="text" name="주소" required></label>
+      <div class="row" style="grid-template-columns:160px auto 1fr;align-items:end">
+        <label class="f">우편번호<input type="text" name="우편번호" id="zip" readonly placeholder="검색"></label>
+        <button type="button" class="addr-btn" id="addrBtn">주소 검색</button>
+        <div></div>
       </div>
+      <div class="row" style="grid-template-columns:1fr">
+        <label class="f"><span class="req">주소 (주민등록지)</span><input type="text" name="주소" id="addr" readonly required placeholder="'주소 검색' 버튼을 눌러 주세요"></label>
+        <label class="f">상세주소<input type="text" name="상세주소" id="addrDetail" placeholder="동·호수 등 나머지 주소"></label>
+      </div>
+      <div id="postWrap" class="post-wrap hidden"><button type="button" class="post-close" id="postClose" aria-label="닫기">✕</button><div id="postBox"></div></div>
       <div class="row">
         <label class="f">전화번호<input type="tel" name="전화번호" placeholder="02-000-0000"></label>
         <label class="f"><span class="req">휴대폰</span><input type="tel" name="휴대폰" placeholder="010-0000-0000" required></label>
@@ -333,6 +346,36 @@ form.addEventListener('submit',async e=>{
     btn.disabled=false; btn.textContent='원서 제출하기';
   }
 });
+</script>
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script>
+/* 주소 검색 (다음 우편번호 서비스) */
+(function(){
+  const wrap=document.getElementById('postWrap'), box=document.getElementById('postBox');
+  function open(){
+    if(typeof daum==='undefined'||!daum.Postcode){alert('주소 검색을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');return}
+    wrap.classList.remove('hidden');
+    new daum.Postcode({
+      oncomplete:function(d){
+        let a=d.roadAddress||d.jibunAddress, extra='';
+        if(d.roadAddress){
+          if(d.bname&&/[동|로|가]$/g.test(d.bname)) extra+=d.bname;
+          if(d.buildingName&&d.apartment==='Y') extra+=(extra?', ':'')+d.buildingName;
+          if(extra) a+=' ('+extra+')';
+        }
+        document.getElementById('zip').value=d.zonecode;
+        const addr=document.getElementById('addr'); addr.value=a; addr.classList.remove('invalid');
+        wrap.classList.add('hidden');
+        document.getElementById('addrDetail').focus();
+      },
+      width:'100%',height:'100%'
+    }).embed(box);
+  }
+  document.getElementById('addrBtn').addEventListener('click',open);
+  document.getElementById('addr').addEventListener('click',open);
+  document.getElementById('zip').addEventListener('click',open);
+  document.getElementById('postClose').addEventListener('click',()=>wrap.classList.add('hidden'));
+})();
 </script>
 </body>
 </html>
