@@ -33,7 +33,8 @@
   .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;
        padding:18px 5vw;transition:background .3s,box-shadow .3s}
   .nav.scrolled{background:rgba(251,246,236,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(168,122,44,.25)}
-  .logo{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;letter-spacing:.08em;text-decoration:none;color:var(--gold-d)}
+  .logo{display:flex;text-decoration:none}
+  .logo img{height:40px;width:auto;display:block}
   .nav ul{display:flex;gap:28px;list-style:none}
   .nav ul a{text-decoration:none;font-size:.92rem;color:var(--ink);opacity:.85}
   .nav ul a:hover{color:var(--gold)}
@@ -100,8 +101,8 @@
   .band .btn-line{border-color:#fff;color:#fff;background:transparent;margin-top:26px}
 
   footer{background:#241c12;color:#cdbb9a;text-align:center;padding:46px 6vw;font-size:.9rem}
-  footer .flogo{display:inline-block;font-family:'Cormorant Garamond',serif;font-size:1.6rem;letter-spacing:.12em;color:#fff;
-                padding:6px 20px;border-top:1px solid #8c7a5c;border-bottom:1px solid #8c7a5c;margin-bottom:16px}
+  footer .flogo{display:inline-block;margin-bottom:16px}
+  footer .flogo img{height:44px;width:auto;display:block}
 
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
   .reveal.on{opacity:1;transform:none}
@@ -150,7 +151,7 @@
 <body>
 
 <nav class="nav" id="nav">
-  <a href="#top" class="logo">Dvořák Académie</a>
+  <a href="#top" class="logo"><img src="logo.svg" alt="Dvořák Académie" height="40"></a>
   <ul>
     <li><a href="#guide">입학 전형 안내</a></li>
     <li><a href="#gallery">공연 현장</a></li>
@@ -309,7 +310,7 @@
 </section>
 
 <footer>
-  <div class="flogo">DVOŘÁK ACADÉMIE</div>
+  <div class="flogo"><img src="logo.svg" alt="Dvořák Académie" height="44"></div>
   <p>서울시 관악구 관악로 144 우남네오폴리스 드보르작 아카데미 교학과 · TEL 02-587-9278</p>
   <p style="margin-top:6px;opacity:.6">© 2026 Dvořák Académie. All rights reserved.</p>
 </footer>
