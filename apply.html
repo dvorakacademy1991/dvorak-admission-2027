@@ -15,7 +15,8 @@
   .top{background:url('hero-bg.jpg') center 30%/cover no-repeat;padding:26px 5vw 60px;text-align:center;position:relative}
   .top::after{content:"";position:absolute;inset:auto 0 0 0;height:60px;background:linear-gradient(transparent,var(--cream))}
   .top nav{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto 34px}
-  .logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;letter-spacing:.08em;color:var(--gold-d);text-decoration:none}
+  .logo{display:flex;text-decoration:none}
+  .logo img{height:40px;width:auto;display:block}
   .back{font-size:.9rem;text-decoration:none;color:var(--gold-d)}
   .top h1{font-family:'Noto Serif KR',serif;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;position:relative;z-index:1}
   .top p{position:relative;z-index:1;color:#4a3c2a;margin-top:6px}
@@ -78,7 +79,7 @@
 <body>
 
 <header class="top">
-  <nav><a href="index.html" class="logo">Dvořák Académie</a><a href="index.html" class="back">← 입학안내로 돌아가기</a></nav>
+  <nav><a href="index.html" class="logo"><img src="logo.svg" alt="Dvořák Académie" height="40"></a><a href="index.html" class="back">← 입학안내로 돌아가기</a></nav>
   <h1>2027학년도 입학원서</h1>
   <p>온라인으로 작성하여 제출하시면 교학과로 이메일 접수됩니다.</p>
 </header>
