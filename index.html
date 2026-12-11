@@ -106,22 +106,25 @@
                       background:linear-gradient(transparent,rgba(36,28,18,.75))}
 
   /* ---------- LOCATION ---------- */
-  .loc-sec{padding:50px 6vw 90px}
-  .loc{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:stretch}
-  .map{border-radius:16px;overflow:hidden;border:1px solid #eadcc0;min-height:360px;box-shadow:0 4px 18px rgba(125,90,28,.08)}
-  .map iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
-  .loc-info{background:#fff;border:1px solid #eadcc0;border-radius:16px;padding:28px}
-  .loc-info h3{font-size:1.15rem;margin-bottom:4px}
-  .loc-info .addr{color:#3a2f22;margin-bottom:18px}
-  .loc-info dl{display:grid;grid-template-columns:4.5em 1fr;gap:10px 8px;font-size:.95rem;margin-bottom:22px}
-  .loc-info dt{font-weight:700;color:var(--gold-d)}
-  .map-links{display:flex;flex-wrap:wrap;gap:8px}
-  .map-links a{font-size:.88rem;padding:8px 14px;border-radius:30px;text-decoration:none;border:1px solid var(--gold);color:var(--gold-d)}
-  .map-links a:hover{background:var(--gold);color:#fff}
+  .loc-sec{background:#f2e8da;padding:80px 6vw 90px}
+  .loc-head{text-align:center;margin-bottom:56px}
+  .loc-head .en{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--gold)}
+  .loc-head h2{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:700;margin-top:4px}
+  .loc{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  .loc-label{font-size:.9rem;font-weight:700;color:var(--gold-d);margin-bottom:4px}
+  .loc-item{margin-bottom:26px}
+  .loc-item .name{font-size:1.6rem;font-weight:700}
+  .loc-item .strong{font-weight:700}
+  .loc-item p{color:#4a3c2a}
+  .map-links{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+  .map-links a{display:block;text-align:center;padding:16px;border-radius:40px;text-decoration:none;font-weight:700;font-size:1.05rem;
+               border:1.5px solid #8a6428;color:#5a4015;background:#fff;transition:background .2s,color .2s}
+  .map-links a.primary{background:#86632a;border-color:#86632a;color:#fff}
+  .map-links a:hover{background:#6f5020;border-color:#6f5020;color:#fff}
 
   @media (max-width:760px){
     .gallery{grid-template-columns:repeat(2,1fr)}
-    .loc{grid-template-columns:1fr}
+    .loc{grid-template-columns:1fr;gap:20px}
     .nav ul li:not(:last-child){display:none}
     .grid{grid-template-columns:1fr}
     .hero{background-position:70% center}
@@ -252,24 +255,31 @@
 <!-- LOCATION -->
 <section class="loc-sec" id="location">
   <div class="wrap">
-    <div class="sec-title reveal"><h2>오시는 길</h2></div>
+    <div class="loc-head reveal"><div class="en">Location</div><h2>오시는 길</h2></div>
     <div class="loc reveal">
-      <div class="map">
-        <iframe src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144&z=17&hl=ko&output=embed"
-                title="드보르작 아카데미 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div>
+        <div class="loc-item">
+          <div class="loc-label">장소</div>
+          <div class="name">드보르작 아카데미</div>
+          <p>서울특별시 관악구 관악로 144 (봉천동) 우남네오폴리스</p>
+        </div>
+        <div class="loc-item">
+          <div class="loc-label">지하철</div>
+          <p class="strong">2호선 서울대입구역 3번 출구</p>
+          <p>관악구청 방향으로 직진</p>
+        </div>
+        <div class="loc-item">
+          <div class="loc-label">버스</div>
+          <p><span class="strong">'관악구청' 정류장</span> 하차</p>
+          <p>간선 750A · 750B 등</p>
+        </div>
       </div>
-      <div class="loc-info">
-        <h3>드보르작 아카데미 교학과</h3>
-        <p class="addr">서울시 관악구 관악로 144 우남네오폴리스</p>
-        <dl>
-          <dt>지하철</dt><dd>2호선 서울대입구역 인근 (관악구청 방면)</dd>
-          <dt>전화</dt><dd><a href="tel:025879278">02-587-9278</a></dd>
-          <dt>접수</dt><dd>2026.12.1(화) ~ 12.28(월)</dd>
-        </dl>
+      <div>
+        <div class="loc-label">지도에서 보기</div>
         <div class="map-links">
-          <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">네이버 지도</a>
-          <a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">카카오맵</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">구글 지도</a>
+          <a class="primary" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">네이버 지도로 보기</a>
+          <a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">카카오맵으로 보기</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">구글 지도로 보기</a>
         </div>
       </div>
     </div>
