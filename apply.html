@@ -24,7 +24,7 @@
   main{max-width:960px;margin:0 auto;padding:10px 5vw 80px}
   .notice{background:#fff;border-left:4px solid var(--gold);padding:16px 20px;border-radius:8px;font-size:.92rem;color:var(--muted);margin-bottom:26px}
   .notice b{color:var(--ink)}
-  fieldset{border:1px solid var(--line);background:#fff;border-radius:16px;padding:26px 26px 18px;margin-bottom:22px}
+  fieldset{min-width:0;border:1px solid var(--line);background:#fff;border-radius:16px;padding:26px 26px 18px;margin-bottom:22px}
   legend{font-family:'Noto Serif KR',serif;font-weight:700;font-size:1.1rem;background:var(--gold);color:#fff;padding:6px 20px;border-radius:30px}
   .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 16px;margin:14px 0}
   label.f{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:500;color:#4a3c2a}
@@ -103,6 +103,19 @@
   .sheet .note{font-size:11px;margin-top:8px;line-height:1.6}
   .sheet .chk{display:inline-block;margin-right:10px;white-space:nowrap}
   .hidden{display:none!important}
+  @media (max-width:760px){
+    table.edu,table.edu tbody,table.edu tr,table.edu td{display:block;width:100%}
+    table.edu thead{display:none}
+    table.edu tr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;background:#fffaf0}
+    table.edu td{border:none;padding:4px 0}
+    table.edu td:first-child{text-align:left;background:none;font-size:.95rem}
+    table.edu td:nth-child(2)::before{content:"기간";display:block;font-size:.8rem;color:var(--muted)}
+    table.edu td:nth-child(3)::before{content:"학교명";display:block;font-size:.8rem;color:var(--muted)}
+    table.edu td:nth-child(4)::before{content:"학년 / 학부(과)";display:block;font-size:.8rem;color:var(--muted)}
+    table.edu td:nth-child(5)::before{content:"상태";display:block;font-size:.8rem;color:var(--muted)}
+    .period input{flex:1;min-width:0}
+    .scroll-x{overflow:visible}
+  }
   @media print{.top nav,.submit-bar,.notice,.modal{display:none!important}fieldset{break-inside:avoid}}
 </style>
 </head>
