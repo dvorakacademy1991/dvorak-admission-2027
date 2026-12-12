@@ -139,7 +139,9 @@
   .map-links a.primary{background:#86632a;border-color:#86632a;color:#fff}
   .map-links a:hover{background:#6f5020;border-color:#6f5020;color:#fff}
 
+  .m-br{display:none}
   @media (max-width:760px){
+    .m-br{display:inline}
     .s-btn{width:38px;height:38px;font-size:1.1rem}
     .loc{grid-template-columns:1fr;gap:20px}
     .grid{grid-template-columns:1fr}
@@ -153,6 +155,218 @@
     .nav::after{content:"";order:2;flex-basis:100%;height:0}
     .nav ul li:not(:last-child){order:3}
     .ey-dot{display:none}
+    .ey-2{display:block}
+    .logo img{height:28px}
+    .nav ul a{font-size:.92rem}
+    .nav .apply-link{white-space:nowrap;padding:7px 14px;font-size:.82rem}
+    .eyebrow{font-size:1rem;letter-spacing:.06em}
+    .badge{flex-wrap:wrap;justify-content:center;gap:4px 8px;padding:10px 18px;font-size:.88rem;border-radius:20px}
+    .badge b{white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="logo"><img src="images/logo.svg" alt="Dvořák Académie" height="40"></a>
+  <ul>
+    <li><a href="#guide">입학 전형 안내</a></li>
+    <li><a href="#gallery">공연 현장</a></li>
+    <li><a href="#location">오시는 길</a></li>
+    <li><a href="apply.html" class="apply-link">온라인 원서작성</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="eyebrow"><span>Dvořák Académie</span><span class="ey-dot"> · </span><span class="ey-2">Admission 2027</span></div>
+    <h1>드보르작 아카데미<span>2027학년도 1학기 입학안내</span></h1>
+    <svg class="ornament" viewBox="0 0 520 28" fill="none" stroke="#a87a2c" stroke-width="1.4">
+      <line x1="0" y1="14" x2="205" y2="14"/><line x1="315" y1="14" x2="520" y2="14"/>
+      <path d="M260 2 L268 14 L260 26 L252 14 Z" fill="#a87a2c"/>
+      <path d="M248 14 C238 4,222 4,216 14 C222 24,238 24,248 14Z"/><path d="M272 14 C282 4,298 4,304 14 C298 24,282 24,272 14Z"/>
+      <circle cx="226" cy="14" r="2.5" fill="#a87a2c"/><circle cx="294" cy="14" r="2.5" fill="#a87a2c"/>
+    </svg>
+    <p class="lead">드보르작 아카데미는 예술의 본질을 숭상하고<br>
+      순수정통음악을 계승·발전시켜 나아갈 인재들을 발굴·육성하고 있습니다.<br>
+      아래와 같이 2027년 1학기 신입생을 모집합니다.</p>
+    <div class="badge">원서 접수 2026.12.1(화) ~ 12.28(월) <b id="dday"></b></div>
+    <div class="cta">
+      <a href="apply.html" class="btn btn-gold">✎ 온라인 응시원서 작성</a>
+      <a href="#guide" class="btn btn-line">입학전형 보기</a>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL ↓</div>
+</header>
+
+<!-- GUIDE -->
+<section class="block" id="guide">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>입학 전형 안내</h2></div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-head"><div class="num">1</div><h3>지원 자격</h3></div>
+        <ul class="align">
+          <li><b>대학원과정</b><span>4년제 음악대학 졸업자 또는 국내·외 대학(원) 또는 콘서바토리의 정규과정을 마친 자</span></li>
+          <li><b>대학과정</b><span>고등학교 졸업 또는 이에 준하는 학력을 갖춘 자</span></li>
+          <li><b>영재과정</b><span>초등학교 4학년 ~ 고등학교 2학년</span></li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-head"><div class="num">2</div><h3>모집 전공</h3></div>
+        <div class="majors"><span>지휘</span><span>작곡</span><span>관현악</span><span>성악</span><span>피아노</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-head"><div class="num">3</div><h3>제출 서류</h3></div>
+        <ul>
+          <li><b>입학원서</b> 드보르작 아카데미 소정 양식(영문, 한글) 각 1부</li>
+          <li><b>졸업(예정) 증명서</b> 한글, 영문 1부 <span class="note">*영재과정은 재학증명서 제출</span></li>
+          <li><b>자기소개서</b> 한글 1부</li>
+          <li><b>주민등록초본</b> 1부</li>
+        </ul>
+      </article>
+
+      <article class="card reveal" id="schedule">
+        <div class="card-head"><div class="num">4</div><h3>원서 접수</h3></div>
+        <ul>
+          <li><b>교부 및 접수 기간</b><br class="m-br"> 2026년 12월 1일(화)<br class="m-br"> ~ 2026년 12월 28일(월)</li>
+          <li><b>접수처</b><br class="m-br"> 서울시 관악구 관악로 144 우남네오폴리스<br class="m-br"> 드보르작 아카데미 교학과</li>
+          <li><b>응시원서</b><br>
+            <span class="dl">
+              <a href="2027_드보르작_아카데미_원서.hwp" download>응시원서 다운로드 (HWP)</a>
+              <a href="apply.html" class="alt">온라인으로 작성하기</a>
+            </span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-head"><div class="num">5</div><h3>실기전형 일정</h3></div>
+        <ul>
+          <li>원서접수 후 개별 통지</li>
+          <li>자세한 사항은 홈페이지 참조</li>
+        </ul>
+      </article>
+
+      <article class="card reveal" id="contact">
+        <div class="card-head"><div class="num">6</div><h3>문의</h3></div>
+        <ul>
+          <li><b>전화</b> <a href="tel:025879278">02-587-9278</a></li>
+          <li><b>홈페이지</b> <a href="http://dvorakacademy.com" target="_blank" rel="noopener">http://dvorakacademy.com</a></li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="band">
+  <h2>음악의 본질을 향한 여정, 지금 시작하세요</h2>
+  <p>온라인으로 응시원서를 작성하면 교학과로 바로 접수됩니다.</p>
+  <a href="apply.html" class="btn btn-gold">✎ 온라인 응시원서 작성</a>
+  <a href="2027_드보르작_아카데미_원서.hwp" download class="btn btn-line">HWP 원서 다운로드</a>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>공연 현장</h2></div>
+    <div class="reveal">
+      <div class="slider" id="slider">
+        <div class="slides" id="slides">
+          <img src="images/gallery-1.jpg" alt="정기연주회 무대">
+          <img src="images/gallery-2.jpg" alt="파이프오르간이 있는 콘서트홀 공연" loading="lazy">
+          <img src="images/gallery-3.jpg" alt="성당에서 열린 오라토리오 공연" loading="lazy">
+          <img src="images/gallery-4.jpg" alt="합창단과 오케스트라 무대 전경" loading="lazy">
+        </div>
+        <button class="s-btn s-prev" aria-label="이전 사진">‹</button>
+        <button class="s-btn s-next" aria-label="다음 사진">›</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="loc-sec" id="location">
+  <div class="wrap">
+    <div class="loc-head reveal"><div class="en">Location</div><h2>오시는 길</h2></div>
+    <div class="loc reveal">
+      <div>
+        <div class="loc-item">
+          <div class="loc-label">장소</div>
+          <div class="name">드보르작 아카데미</div>
+          <p>서울특별시 관악구 관악로 144 (봉천동) 우남네오폴리스</p>
+        </div>
+        <div class="loc-item">
+          <div class="loc-label">지하철</div>
+          <p class="strong">2호선 서울대입구역 3번 출구</p>
+          <p>관악구청 방향으로 직진</p>
+        </div>
+        <div class="loc-item">
+          <div class="loc-label">버스</div>
+          <p><span class="strong">'관악구청' 정류장</span> 하차</p>
+          <p>간선 750A · 750B 등</p>
+        </div>
+      </div>
+      <div>
+        <div class="loc-label">지도에서 보기</div>
+        <div class="map-links">
+          <a class="primary" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">네이버 지도로 보기</a>
+          <a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">카카오맵으로 보기</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EA%B4%80%EC%95%85%EB%A1%9C%20144" target="_blank" rel="noopener">구글 지도로 보기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo"><img src="images/logo.svg" alt="Dvořák Académie" height="44"></div>
+  <p>서울시 관악구 관악로 144 우남네오폴리스 드보르작 아카데미 교학과 · TEL 02-587-9278</p>
+  <p style="margin-top:6px;opacity:.6">© 2026 Dvořák Académie. All rights reserved.</p>
+</footer>
+
+<script>
+  // nav background on scroll
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // D-day for application deadline (2026-12-28 KST)
+  (function(){
+    const end=new Date('2026-12-28T23:59:59+09:00'), start=new Date('2026-12-01T00:00:00+09:00'), now=new Date();
+    const el=document.getElementById('dday');
+    if(now<start) el.textContent='접수 예정';
+    else if(now>end) el.textContent='접수 마감';
+    else{const d=Math.floor((end-now)/864e5); el.textContent=d===0?'D-DAY':'D-'+d;}
+  })();
+  // photo slider
+  (function(){
+    const track=document.getElementById('slides'), n=track.children.length, dots=document.getElementById('dots'), box=document.getElementById('slider');
+    let i=0, timer;
+    for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label',(k+1)+'번 사진');b.onclick=()=>{go(k);restart()};dots.appendChild(b)}
+    function go(k){i=(k+n)%n;track.style.transform=`translateX(-${i*100}%)`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}
+    function restart(){clearInterval(timer);timer=setInterval(()=>go(i+1),4000)}
+    box.querySelector('.s-prev').onclick=()=>{go(i-1);restart()};
+    box.querySelector('.s-next').onclick=()=>{go(i+1);restart()};
+    let x0=null;
+    box.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+    box.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));restart()}x0=null});
+    box.addEventListener('mouseenter',()=>clearInterval(timer));
+    box.addEventListener('mouseleave',restart);
+    go(0);restart();
+  })();
+</script>
+</body>
+</html>
+{display:none}
     .ey-2{display:block}
     .logo img{height:28px}
     .nav ul a{font-size:.92rem}
