@@ -397,7 +397,7 @@ function buildSheets(){
   const guard=['보호자 성명','보호자 관계','보호자 직업','보호자 연락처'].map(val);
 
   document.getElementById('sheet1').innerHTML=
-  '<div class="sh-top"><span class="sub">2027학년도 · 〔앞면〕</span>'+(logo?'<img src="'+logo+'" alt="" style="height:36px">':'')+'</div>'+
+  '<div class="sh-top"><span class="sub">2027학년도 '+esc(semester)+' · 〔앞면〕</span>'+(logo?'<img src="'+logo+'" alt="" style="height:36px">':'')+'</div>'+
   '<h2>입학원서</h2>'+
   '<div class="meta"><span>수험번호 : ※</span><span>지원과정 : '+esc(course)+' / 전공 : '+esc(major)+'</span></div>'+
   '<table><colgroup><col style="width:52px"><col style="width:92px"><col style="width:62px"><col><col style="width:78px"><col><col style="width:125px"></colgroup>'+
@@ -424,7 +424,7 @@ function buildSheets(){
   '<div class="note">유의사항 1. ※란은 기입하지 마십시오. 2. ☐란은 해당란에 ✓하십시오. 3. 입학원서와 같은 원판의 사진 3매 필히 지참하여 접수하십시오.</div>';
 
   document.getElementById('sheet2').innerHTML=
-  '<div class="sh-top"><span class="sub">2027학년도 · 〔뒷면〕</span>'+(logo?'<img src="'+logo+'" alt="" style="height:36px">':'')+'</div>'+
+  '<div class="sh-top"><span class="sub">2027학년도 '+esc(semester)+' · 〔뒷면〕</span>'+(logo?'<img src="'+logo+'" alt="" style="height:36px">':'')+'</div>'+
   '<h2 style="letter-spacing:.3em">전공 실기 곡목</h2>'+
   '<div class="meta"><span>성명 : '+esc(name)+'</span><span>지원과정 : '+esc(course)+' / 전공 : '+esc(major)+'</span></div>'+
   '<table><colgroup><col style="width:52px"><col></colgroup>'+
