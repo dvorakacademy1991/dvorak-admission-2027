@@ -152,7 +152,10 @@
             <label class="f"><span class="req">성명 (영문)</span><input type="text" name="성명(영문)" placeholder="HONG GILDONG" required></label>
           </div>
           <div class="row">
-            <label class="f"><span class="req">생년월일</span><input type="date" name="생년월일" id="birth" required></label>
+            <div class="f"><span class="req" style="font-size:.88rem;font-weight:500;color:#4a3c2a">생년월일</span>
+              <input type="text" id="bText" inputmode="numeric" maxlength="10" placeholder="예: 20050315" required autocomplete="bday">
+              <input type="hidden" name="생년월일" id="birth">
+            </div>
             <label class="f">만 나이<input type="text" name="만나이" id="age" readonly placeholder="자동 계산"></label>
             <div class="f"><span class="req" style="font-size:.88rem;font-weight:500;color:#4a3c2a">성별</span>
               <div class="choices" data-req="성별"><label><input type="radio" name="성별" value="남"> 남</label><label><input type="radio" name="성별" value="여"> 여</label></div>
@@ -320,8 +323,23 @@ document.getElementById('eduBody').innerHTML=eduRows.map(([k,p])=>`
 document.getElementById('langs').innerHTML=['영어','독일어','이탈리아어'].map(l=>`
   <div class="lang"><span>${l}</span><div class="choices">${['상','중','하'].map(v=>`<label><input type="radio" name="외국어(${l})" value="${v}"> ${v}</label>`).join('')}</div></div>`).join('');
 
+/* 생년월일: 숫자 8자리 바로 입력 (자동으로 2005.03.15 형식) */
+(function(){
+  const T=document.getElementById('bText'),H=document.getElementById('birth');
+  T.addEventListener('input',()=>{
+    const d=T.value.replace(/\D/g,'').slice(0,8);
+    T.value=d.length>6?d.slice(0,4)+'.'+d.slice(4,6)+'.'+d.slice(6):d.length>4?d.slice(0,4)+'.'+d.slice(4):d;
+    let v='';
+    if(d.length===8){const y=+d.slice(0,4),m=+d.slice(4,6),dd=+d.slice(6);const dt=new Date(y,m-1,dd);
+      if(dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===dd&&y>=1900&&dt<=new Date()) v=d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6);}
+    H.value=v; T.classList.toggle('invalid',d.length===8&&!v);
+    H.dispatchEvent(new Event('change'));
+  });
+})();
+
 /* 만 나이 자동 계산 */
 document.getElementById('birth').addEventListener('change',e=>{
+  if(!e.target.value){document.getElementById('age').value='';return;}
   const b=new Date(e.target.value), t=new Date(); if(isNaN(b)) return;
   let a=t.getFullYear()-b.getFullYear(); if(t<new Date(t.getFullYear(),b.getMonth(),b.getDate())) a--;
   document.getElementById('age').value='만 '+a+'세';
@@ -344,6 +362,7 @@ function validate(){
   document.querySelectorAll('.invalid').forEach(x=>x.classList.remove('invalid'));
   const miss=[];
   form.querySelectorAll('[required]').forEach(el=>{ if(!el.value.trim()){el.classList.add('invalid');miss.push(el)} });
+  const bt=document.getElementById('bText'); if(bt.value.trim()&&!document.getElementById('birth').value){bt.classList.add('invalid');miss.push(bt)}
   const email=document.getElementById('email');
   if(email.value && !email.checkValidity()){email.classList.add('invalid');miss.push(email)}
   form.querySelectorAll('[data-req]').forEach(g=>{
