@@ -104,6 +104,12 @@
   .sheet .chk{display:inline-block;margin-right:10px;white-space:nowrap}
   .m-br{display:none}
   @media (max-width:760px){.m-br{display:inline}}
+  .docs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0 4px}
+  .doc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fffdf8}
+  .doc-t{font-weight:700;font-size:.92rem;color:#4a3c2a}
+  .doc-s{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+  .doc input[type=file]{width:100%;font-size:.85rem}
+  @media (max-width:760px){.docs{grid-template-columns:1fr}}
   .hidden{display:none!important}
   @media (max-width:760px){
     table.edu,table.edu tbody,table.edu tr,table.edu td{display:block;width:100%}
@@ -134,7 +140,7 @@
     <b>유의사항</b><br>
     1. <span class="req"></span> 표시는 필수 입력 항목입니다.<br>
     2. 입학원서와 같은 원판의 <b>사진 3매</b>는 실기전형 당일 또는 방문 접수 시 반드시 지참하십시오.<br>
-    3. 졸업(예정)증명서·자기소개서·주민등록초본 등 제출 서류는 접수처(교학과)로 별도 제출하십시오.
+    3. 졸업(예정)증명서·자기소개서·주민등록초본 등 제출 서류는 아래 <b>제출 서류 첨부</b>에 올리시거나 접수처(교학과)로 제출하십시오.
   </div>
 
   <form id="form" novalidate>
@@ -150,6 +156,187 @@
         <div class="who-fields">
           <div class="row">
             <label class="f"><span class="req">성명 (한글)</span><input type="text" name="성명(한글)" required></label>
+            <label class="f">성명 (한자)<input type="text" name="성명(한자)"></label>
+            <label class="f"><span class="req">성명 (영문)</span><input type="text" name="성명(영문)" placeholder="HONG GILDONG" required></label>
+          </div>
+          <div class="row">
+            <div class="f"><span class="req" style="font-size:.88rem;font-weight:500;color:#4a3c2a">생년월일</span>
+              <input type="text" id="bText" inputmode="numeric" maxlength="10" placeholder="예: 20050315" required autocomplete="bday">
+              <input type="hidden" name="생년월일" id="birth">
+            </div>
+            <label class="f">만 나이<input type="text" name="만나이" id="age" readonly placeholder="자동 계산"></label>
+            <div class="f"><span class="req" style="font-size:.88rem;font-weight:500;color:#4a3c2a">성별</span>
+              <div class="choices" data-req="성별"><label><input type="radio" name="성별" value="남"> 남</label><label><input type="radio" name="성별" value="여"> 여</label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="grid-template-columns:160px auto 1fr;align-items:end">
+        <label class="f">우편번호<input type="text" name="우편번호" id="zip" readonly placeholder="검색"></label>
+        <button type="button" class="addr-btn" id="addrBtn">주소 검색</button>
+        <div></div>
+      </div>
+      <div class="row" style="grid-template-columns:1fr">
+        <label class="f"><span class="req">주소 (주민등록지)</span><input type="text" name="주소" id="addr" readonly required placeholder="'주소 검색' 버튼을 눌러 주세요"></label>
+        <label class="f">상세주소<input type="text" name="상세주소" id="addrDetail" placeholder="동·호수 등 나머지 주소"></label>
+      </div>
+      <div id="postWrap" class="post-wrap hidden"><button type="button" class="post-close" id="postClose" aria-label="닫기">✕</button><div id="postBox"></div></div>
+      <div class="row">
+        <label class="f">전화번호<input type="tel" name="전화번호" placeholder="02-000-0000"></label>
+        <label class="f"><span class="req">휴대폰</span><input type="tel" name="휴대폰" placeholder="010-0000-0000" required></label>
+        <label class="f"><span class="req">E-mail</span><input type="email" name="E-mail" id="email" required></label>
+      </div>
+    </fieldset>
+
+    <!-- 지원사항 -->
+    <fieldset>
+      <legend>지원사항</legend>
+      <div class="sub req">학기 구분</div>
+      <div class="choices" data-req="학기 구분">
+        <label><input type="radio" name="학기구분" value="1학기(1월 입학)" checked> 1학기 (1월 입학)</label>
+        <label><input type="radio" name="학기구분" value="2학기(5월 입학)"> 2학기 (5월 입학)</label>
+        <label><input type="radio" name="학기구분" value="3학기(9월 입학)"> 3학기 (9월 입학)</label>
+      </div>
+      <div class="sub req">지원 과정</div>
+      <div class="choices" data-req="지원 과정">
+        <label><input type="radio" name="지원과정" value="대학원과정"> 대학원과정</label>
+        <label><input type="radio" name="지원과정" value="대학과정"> 대학과정</label>
+        <label><input type="radio" name="지원과정" value="영재과정"> 영재과정</label>
+      </div>
+      <div class="row">
+        <label class="f"><span class="req">전공</span>
+          <select name="전공" id="major" required>
+            <option value="">선택하세요</option><option>지휘</option><option>작곡</option><option>관현악</option><option>성악</option><option>피아노</option>
+          </select>
+        </label>
+        <label class="f" id="instWrap">세부전공 (악기·성부)<input type="text" name="세부전공" placeholder="예: 바이올린 / 소프라노"></label>
+        <label class="f">사사<input type="text" name="사사" placeholder="지도 교수(선생님) 성함"></label>
+      </div>
+    </fieldset>
+
+    <!-- 학력사항 -->
+    <fieldset>
+      <legend>학력사항</legend>
+      <div class="scroll-x">
+      <table class="edu">
+        <thead><tr><th>구분</th><th>기간</th><th>학교명</th><th>학년 / 학부(과)</th><th>상태</th></tr></thead>
+        <tbody id="eduBody"></tbody>
+      </table>
+      </div>
+      <p class="hint">해당하는 학력만 입력하세요.</p>
+    </fieldset>
+
+    <!-- 외국어 / 근무 / 병역 / 보호자 -->
+    <fieldset>
+      <legend>기타 사항</legend>
+      <div class="sub">외국어 능력</div>
+      <div id="langs"></div>
+      <div class="lang"><span>기타</span><input type="text" name="외국어(기타)" placeholder="언어 및 수준"></div>
+
+      <div class="sub">현재 근무처</div>
+      <div class="row">
+        <label class="f">근무 시작일<input type="date" name="근무시작일"></label>
+        <label class="f">근무처<input type="text" name="근무처"></label>
+      </div>
+
+      <div class="sub">병역 관계</div>
+      <div class="choices">
+        <label><input type="radio" name="병역관계" value="군필"> 군필</label>
+        <label><input type="radio" name="병역관계" value="미필"> 미필</label>
+        <label><input type="radio" name="병역관계" value="면제"> 면제</label>
+        <label><input type="radio" name="병역관계" value="현역"> 현역</label>
+        <label><input type="radio" name="병역관계" value="전문연구요원"> 전문연구요원</label>
+        <label><input type="radio" name="병역관계" value="산업기능요원"> 산업기능요원</label>
+        <label><input type="radio" name="병역관계" value="해당없음"> 해당없음</label>
+      </div>
+
+      <div class="sub" id="guardTitle">보호자</div>
+      <div class="row">
+        <label class="f">성명<input type="text" name="보호자 성명" class="guard"></label>
+        <label class="f">관계<input type="text" name="보호자 관계" class="guard"></label>
+        <label class="f">직업<input type="text" name="보호자 직업"></label>
+        <label class="f">연락처<input type="tel" name="보호자 연락처" class="guard"></label>
+      </div>
+      <p class="hint" id="guardHint">영재과정 지원자는 보호자 성명·관계·연락처가 필수입니다.</p>
+    </fieldset>
+
+    <!-- 경력 -->
+    <fieldset>
+      <legend>연주경력 및 수상경력</legend>
+      <label class="f" style="margin-top:14px"><textarea name="연주경력 및 수상경력" placeholder="연도 / 대회·연주회명 / 내용 순으로 작성해 주세요."></textarea></label>
+    </fieldset>
+
+    <!-- 실기곡목 (뒷면) -->
+    <fieldset>
+      <legend>전공 실기 곡목</legend>
+      <div class="row" style="grid-template-columns:1fr">
+        <label class="f"><span class="req">1.</span><input type="text" name="실기곡목 1" placeholder="작곡가 - 곡명 (악장)" required></label>
+        <label class="f">2.<input type="text" name="실기곡목 2"></label>
+        <label class="f">3.<input type="text" name="실기곡목 3"></label>
+      </div>
+      <div class="agree hidden" id="accompBox">
+        <label><input type="checkbox" name="반주자 신청" value="신청함"> <span><b>반주자 신청</b> — 반주자를 동반할 수 없는 성악전공자만 체크하십시오. (당일 반주료 : 20,000원)</span></label>
+      </div>
+    </fieldset>
+
+    <!-- 제출 서류 첨부 -->
+    <fieldset>
+      <legend>제출 서류 첨부</legend>
+      <p class="hint" style="margin-top:14px">PDF·JPG·PNG·HWP·DOCX 파일을 올릴 수 있습니다. 한 파일 최대 10MB, 전체 20MB까지입니다.<br>첨부하지 않은 서류는 접수처(교학과)로 제출하십시오.</p>
+      <div class="docs">
+        <div class="doc"><div class="doc-t">졸업(예정) 증명서 — 한글</div><div class="doc-s">영재과정은 재학증명서</div><input type="file" data-label="졸업증명서_한글" accept=".pdf,.jpg,.jpeg,.png,.hwp,.hwpx,.doc,.docx"></div>
+        <div class="doc"><div class="doc-t">졸업(예정) 증명서 — 영문</div><div class="doc-s">영재과정은 재학증명서</div><input type="file" data-label="졸업증명서_영문" accept=".pdf,.jpg,.jpeg,.png,.hwp,.hwpx,.doc,.docx"></div>
+        <div class="doc"><div class="doc-t">자기소개서 — 한글</div><div class="doc-s">&nbsp;</div><input type="file" data-label="자기소개서" accept=".pdf,.jpg,.jpeg,.png,.hwp,.hwpx,.doc,.docx"></div>
+        <div class="doc"><div class="doc-t">주민등록초본</div><div class="doc-s">발급 시 주민등록번호 뒷자리 미표시를 권장합니다</div><input type="file" data-label="주민등록초본" accept=".pdf,.jpg,.jpeg,.png,.hwp,.hwpx,.doc,.docx"></div>
+      </div>
+      <div class="err-msg" id="docErr"></div>
+    </fieldset>
+
+    <!-- 서약 -->
+    <fieldset>
+      <legend>지원 서약</legend>
+      <div class="agree">
+        <label><input type="checkbox" id="privacy"> <span><b>[필수] 개인정보 수집·이용 동의</b> — 입학전형 진행을 위해 위에 기재한 정보를 수집·이용하며, 전형 종료 후 관련 법령에 따라 보관·파기합니다.</span></label>
+      </div>
+      <p class="pledge">위와 같이 귀 아카데미에 입학하고자 소정의 서류를 갖추어 지원합니다.</p>
+      <div class="sign">
+        <label class="f">작성일<input type="text" name="작성일" id="today" readonly></label>
+        <label class="f"><span class="req">지원자 서명 (성명 입력)</span><input type="text" name="지원자 서명" id="sign" required></label>
+      </div>
+    </fieldset>
+
+    <div class="submit-bar">
+      <button type="submit" id="submitBtn">원서 제출하기</button>
+      <button type="button" class="btn-sec" onclick="window.print()">인쇄 / PDF 저장</button>
+      <div class="err-msg" id="errMsg"></div>
+    </div>
+  </form>
+</main>
+
+<div id="sheetWrap" aria-hidden="true"><div class="sheet" id="sheet1"></div><div class="sheet" id="sheet2"></div></div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 id="mTitle">접수되었습니다</h3>
+    <p id="mText">입학원서가 교학과로 전송되었습니다.<br>실기전형 일정은 원서접수 후 개별 통지됩니다.</p>
+    <button onclick="location.href='index.html'">입학안내로 돌아가기</button>
+    <button type="button" class="btn-sec" id="saveCopy" style="margin:10px 0 0">내 원서 PDF 저장</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ===== 설정 ===== */
+// Google Apps Script 웹 앱 주소 (배포 후 받은 .../exec 주소를 붙여넣으세요. 비워두면 테스트 모드: PDF만 다운로드)
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzIH9WAQkv8v4WgTmlVP38iM4sGYdMzfeAzr00UhbE74lvJn85EyeomWsrEmk8MOl5EEw/exec";
+
+/* 학력 행 생성 */
+const eduRows=[['초등학교','학년'],['중학교','학년'],['고등학교','학년'],['대학교','대학 / 학부(과)'],['대학원','대학원 / 학과']];
+document.getElementById('eduBody').innerHTML=eduRows.map(([k,p])=>`
+  <tr><td>${k}</td>
+  <td><div class="period"><input type="month" name="${k} 입학" aria-label="${k} 시작"> ~ <input type="month" name="${k} 졸업" aria-label="${k} 종료"></div></td>
+  <td><inpspan><input type="text" name="성명(한글)" required></label>
             <label class="f">성명 (한자)<input type="text" name="성명(한자)"></label>
             <label class="f"><span class="req">성명 (영문)</span><input type="text" name="성명(영문)" placeholder="HONG GILDONG" required></label>
           </div>
